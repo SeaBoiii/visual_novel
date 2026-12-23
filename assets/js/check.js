@@ -2,7 +2,7 @@
 // tools/check.mjs fails the build on any that would break a playthrough.
 
 import { METERS, parseCondition, conditionNames, parseScript, exits } from "./engine.js";
-import { hasPortrait, EXPRESSION_NAMES } from "./art/portraits.js";
+import { hasPortrait, outfitsOf, EXPRESSION_NAMES } from "./art/portraits.js";
 import { hasScenery } from "./art/scenery.js";
 
 const list = (value) => (Array.isArray(value) ? value : value ? [value] : []);
@@ -77,10 +77,11 @@ export function checkStory(story) {
       for (const beat of beats) {
         condition(beat.if, where);
         if (beat.kind === "unknown") say("error", `${where} has a direction I don't know: “${beat.text}”.`);
-        if (beat.kind === "bg" && !hasScenery(beat.bg)) say("error", `${where} uses a place called “${beat.bg}”, which hasn't been drawn.`);
+        if (beat.kind === "bg" && !hasScenery(beat.bg)) say("error", `${where} uses a place called “${beat.bg}”, which hasn't been painted.`);
         if (beat.kind === "stage") {
           for (const actor of beat.stage) {
             if (!people.has(actor.id) || !hasPortrait(actor.id)) say("error", `${where} puts “${actor.id}” on stage, who has no portrait.`);
+            else if (actor.outfit && !outfitsOf(actor.id).includes(actor.outfit)) say("error", `${where} dresses ${actor.id} in “${actor.outfit}”, which she hasn't got.`);
             if (!EXPRESSION_NAMES.includes(actor.expression)) say("error", `${where}: “${actor.expression}” isn't an expression.`);
           }
         }
@@ -91,7 +92,7 @@ export function checkStory(story) {
       return beats;
     };
 
-    if (scene.bg && !hasScenery(scene.bg)) say("error", `The place “${scene.bg}” hasn't been drawn.`);
+    if (scene.bg && !hasScenery(scene.bg)) say("error", `The place “${scene.bg}” hasn't been painted.`);
     script(scene.text, "The text");
     list(scene.enter).forEach((entry, i) => {
       condition(entry.if, `Arrival rule ${i + 1}`);
@@ -121,7 +122,7 @@ export function checkStory(story) {
     if (!jumps.length && !scene.choices?.length && !scene.ending) say("error", "The story stops here, but this isn't marked as an ending.");
     if (jumps.length && jumps.every((jump) => jump.if) && !scene.choices?.length) say("error", "Every way out has a condition. Add one without.");
     if (scene.ending) {
-      if (scene.ending.bg && !hasScenery(scene.ending.bg)) say("error", `The postcard's place “${scene.ending.bg}” hasn't been drawn.`);
+      if (scene.ending.bg && !hasScenery(scene.ending.bg)) say("error", `The postcard's place “${scene.ending.bg}” hasn't been painted.`);
       if (!scene.ending.hint) say("warning", "This ending has no hint for its blank postcard.");
       if (jumps.length || scene.choices?.length) say("error", "An ending can't lead anywhere.");
     }

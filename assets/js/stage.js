@@ -1,23 +1,31 @@
-// Draws the picture: scenery in parallax layers, the cast, and the weather.
+// Shows the picture: the place, the cast, and the weather.
 // Used by the player and by the editor's preview.
 
-import { portrait, hasPortrait } from "./art/portraits.js";
-import { scenery, hasScenery, framing } from "./art/scenery.js";
+import { portrait, hasPortrait, FIGURE } from "./art/portraits.js";
+import { scenery, hasScenery, painting, sketch } from "./art/scenery.js";
 import { h } from "./dom.js";
 
 export const DEFAULT_INKS = { band: "#1d1a33", ink: "#f6f0ff", accent: "#ffb35c", muted: "#a9a2cc" };
 
 export const inksFor = (bg) => (hasScenery(bg) ? scenery(bg).inks : DEFAULT_INKS);
 
-// Where people stand, as fractions of the stage, by how many there are.
+// Where people stand, by how many there are: how far across the stage each one
+// is, with a "+" for anybody standing behind and a little higher.
 const PLACES = {
   wide: { 1: [0.66], 2: [0.3, 0.7], 3: [0.2, 0.5, 0.8], 4: [0.14, 0.38, 0.62, 0.86], 5: [0.1, 0.3, 0.5, 0.7, 0.9] },
-  tall: { 1: [0.54], 2: [0.27, 0.74], 3: [0.18, 0.5, 0.82], 4: [0.13, 0.38, 0.63, 0.88], 5: [0.1, 0.3, 0.5, 0.7, 0.9] },
+  tall: { 1: [0.54], 2: [0.27, 0.74], 3: [0.2, "+0.5", 0.8], 4: [0.2, "+0.36", 0.6, "+0.82"], 5: [0.17, "+0.33", 0.5, "+0.67", 0.83] },
 };
-const SIZES = {
-  wide: [0, 0.94, 0.88, 0.8, 0.72, 0.68],
-  tall: [0, 0.86, 0.66, 0.54, 0.46, 0.42],
+// How much of the stage's height a head takes up. Heads are placed from the top,
+// because the words can grow up over the bottom of the picture.
+const HEADS = {
+  wide: [0, 0.46, 0.42, 0.39, 0.36, 0.34],
+  tall: [0, 0.38, 0.31, 0.24, 0.22, 0.2],
 };
+const HEADROOM = 0.09;
+const ABOVE = 0.05; // the empty part of a painting, over her head
+const BEHIND = 0.26; // how much higher the back row stands
+const SHOULDERS = 0.47; // how wide somebody is
+// All three are shares of the painting's height.
 
 export class Stage {
   /** `lively: false` gives a still picture, for reduced motion and previews. */
@@ -32,6 +40,8 @@ export class Stage {
     this.actors = new Map();
     this.bg = undefined;
     this.sky = new Weather(this.weather);
+    // A painting that can't be fetched leaves a plain colour, not a broken picture.
+    root.addEventListener("error", ({ target }) => target.closest?.(".figure, .sheet__image")?.remove(), true);
     new ResizeObserver(() => this.resize()).observe(root);
     this.#blink();
     if (matchMedia("(hover: hover) and (pointer: fine)").matches) this.#parallax();
@@ -48,10 +58,7 @@ export class Stage {
   resize() {
     const { width, height } = this.root.getBoundingClientRect();
     if (!width || !height) return;
-    this.wide = width / height > 1.05;
-    for (const layer of this.art.querySelectorAll("svg[data-bg]")) {
-      layer.setAttribute("viewBox", framing(layer.dataset.bg, width, height));
-    }
+    this.size = { width, height };
     this.sky.resize(width, height);
     this.#arrange();
   }
@@ -74,14 +81,8 @@ export class Stage {
     if (image) {
       sheet.append(h("img.sheet__image", { src: image, alt: "" }));
     } else if (hasScenery(bg)) {
-      const { layers } = scenery(bg);
-      const { width, height } = this.root.getBoundingClientRect();
-      const box = framing(bg, width || 16, height || 9);
-      const layered = this.lively && matchMedia("(pointer: fine)").matches;
-      const groups = layered ? layers : [[0, layers.map(([, svg]) => svg).join("")]];
-      sheet.innerHTML = groups
-        .map(([depth, svg]) => `<svg data-bg="${bg}" viewBox="${box}" preserveAspectRatio="xMidYMid slice" style="--d:${depth}" aria-hidden="true">${svg}</svg>`)
-        .join("");
+      // The small copy shows until the painting has arrived.
+      sheet.append(h("img.sheet__image", { src: sketch(bg), alt: "" }), h("img.sheet__image", { src: painting(bg), alt: "", decoding: "async" }));
     }
     const old = [...this.art.children];
     this.art.append(sheet);
@@ -103,38 +104,58 @@ export class Stage {
       else actor.node.animate([{ opacity: 1 }, { opacity: 0, translate: "0 4%" }], { duration: 260, easing: "ease-in", fill: "forwards" }).finished.then(drop, drop);
     }
     wanted.forEach(({ id, expression, outfit }) => {
-      const look = `${expression}/${outfit}`;
       let actor = this.actors.get(id);
       if (!actor) {
-        actor = { node: h("div.actor", { dataset: { id } }), look: "" };
+        actor = { node: h("div.actor", { dataset: { id } }) };
         this.actors.set(id, actor);
         this.cast.append(actor.node);
         if (!instant && this.lively) {
           actor.node.animate([{ opacity: 0, translate: "0 6%" }, { opacity: 1, translate: "0 0" }], { duration: 420, easing: "cubic-bezier(.2,.8,.3,1)" });
         }
       }
-      if (actor.look === look) return;
-      const face = h("div.actor__face", { svg: portrait(id, { expression, outfit }) });
-      const before = actor.node.firstElementChild;
-      actor.node.append(face);
-      const settle = () => {
-        while (actor.node.children.length > 1) actor.node.firstElementChild.remove();
-      };
-      if (!before || instant || !this.lively) settle();
-      else face.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: "linear" }).finished.then(settle, settle);
-      actor.look = look;
+      if (actor.expression === expression && actor.outfit === outfit) return;
+      const next = h("div.actor__body", { svg: portrait(id, { expression, outfit }) });
+      const old = [...actor.node.querySelectorAll(":scope > .actor__body")];
+      // The same clothes, so only the face has to change.
+      const [parent, fresh, gone] = actor.outfit === outfit
+        ? [old.at(-1).firstElementChild, [...next.querySelectorAll("i")], [...old.at(-1).querySelectorAll("i")]]
+        : [actor.node, [next], old];
+      parent.append(...fresh);
+      const settle = () => gone.forEach((node) => node.remove());
+      if (!gone.length || instant || !this.lively) settle();
+      else fresh[0].animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: "linear" }).finished.then(settle, settle);
+      Object.assign(actor, { expression, outfit });
     });
     this.order = wanted.map(({ id }) => id);
     this.#arrange();
   }
 
+  /** Keep heads clear of this element, which lies over the top of the stage. */
+  keepClear(element) {
+    this.above = element;
+    this.#arrange();
+  }
+
   #arrange() {
-    const shape = this.wide ? "wide" : "tall";
+    const { width, height } = this.size || {};
     const count = Math.min(5, this.order?.length || 0);
-    this.order?.forEach((id, i) => {
+    if (!width || !count) return;
+    const shape = width / height > 1.05 ? "wide" : "tall";
+    const places = PLACES[shape][count];
+    const front = places.filter((place) => typeof place === "number").length;
+    const behind = front < count ? BEHIND : 0;
+    const from = this.above ? this.above.getBoundingClientRect().bottom - this.root.getBoundingClientRect().top + height * 0.02 : height * HEADROOM;
+    const tall = Math.min((HEADS[shape][count] * height) / FIGURE.head, (width * 1.2) / front / SHOULDERS, FIGURE.height);
+    // Low enough to leave no gap below, or else with room above their heads.
+    const top = Math.max(height - tall * (1 - behind), from + tall * (behind - ABOVE));
+    this.order.forEach((id, i) => {
       const { node } = this.actors.get(id);
-      node.style.setProperty("--x", `${(PLACES[shape][count][i] ?? 0.5) * 100}%`);
-      node.style.setProperty("--h", `${SIZES[shape][count] * 100}%`);
+      const place = places[i] ?? 0.5;
+      const back = typeof place === "string";
+      node.style.setProperty("--x", `${Number(place) * 100}%`);
+      node.style.setProperty("--y", `${Math.round(back ? top - tall * behind : top)}px`);
+      node.style.setProperty("--h", `${Math.round(tall)}px`);
+      node.style.zIndex = back ? 0 : 1;
     });
   }
 
@@ -164,6 +185,17 @@ export class Stage {
       });
     }, { passive: true });
   }
+}
+
+/** One soft white cloud, to stretch into mist. */
+function puff() {
+  const canvas = h("canvas", { width: 128, height: 128 });
+  const c = canvas.getContext("2d");
+  const glow = c.createRadialGradient(64, 64, 0, 64, 64, 64);
+  for (const [at, alpha] of [[0, 1], [0.35, 0.62], [0.7, 0.16], [1, 0]]) glow.addColorStop(at, `rgba(255,250,244,${alpha})`);
+  c.fillStyle = glow;
+  c.fillRect(0, 0, 128, 128);
+  return canvas;
 }
 
 /* Rain, snow, drifting mist and dust, on one low-resolution canvas. */
@@ -252,16 +284,16 @@ class Weather {
       }
       c.globalAlpha = 1;
     } else if (kind === "mist") {
-      c.fillStyle = "rgba(255,255,255,.1)";
+      this.puff ||= puff();
       for (const b of bits) {
-        b.x += step * 0.012 * b.z;
-        if (b.x > 1.4) b.x = -0.5;
-        const width = w * (0.3 + b.z * 0.4);
-        const height = 14 + b.z * 26;
-        c.beginPath();
-        c.roundRect(b.x * w - width / 2, (0.35 + b.y * 0.6) * hh, width, height, height / 2);
-        c.fill();
+        b.x += step * 0.014 * b.z;
+        if (b.x > 1.5) b.x = -0.5;
+        const width = w * (0.5 + b.z * 0.5);
+        const height = hh * (0.14 + b.z * 0.16);
+        c.globalAlpha = 0.16 + b.z * 0.2;
+        c.drawImage(this.puff, b.x * w - width / 2, (0.3 + b.y * 0.5) * hh - height / 2, width, height);
       }
+      c.globalAlpha = 1;
     }
   }
 }

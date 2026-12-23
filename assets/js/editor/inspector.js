@@ -2,13 +2,12 @@
 // where it goes next.
 
 import { METERS } from "../engine.js";
-import { EXPRESSION_NAMES } from "../art/portraits.js";
+import { EXPRESSION_NAMES, outfitsOf } from "../art/portraits.js";
 import { SCENERY, sceneryThumb, hasScenery, scenery } from "../art/scenery.js";
 import { h } from "../dom.js";
 import { field, text, area, button, condition, sceneInput, flags, effects } from "./fields.js";
 
 export const METER_NAMES = { affection: "Closeness", trust: "Trust", tension: "Strain" };
-const OUTFITS = { kira: ["formal"], xinyi: ["formal"], dasha: ["formal"], jannah: ["formal"], suhaila: ["white", "home"] };
 
 /** Set or clear a property, so that empty ones don't pile up in the file. */
 export function put(target, key, value) {
@@ -150,7 +149,7 @@ export class Inspector {
         picker("Someone speaks", [...story.characters.map(({ name }) => [`${name} (neutral): “”`, name]), ["You: “”", "You"], ...(story.extras || []).map((name) => [`${name}: “”`, name])], insert),
         picker("Expression", EXPRESSION_NAMES.map((name) => [name, name]), (name) => this.#express(box, name)),
         picker("Who's there", [
-          ...story.characters.flatMap(({ id, name }) => [[id, name], ...(OUTFITS[id] || []).map((outfit) => [`${id}.${outfit}`, `${name}, ${outfit === "home" ? "at home" : outfit === "white" ? "in white" : "dressed up"}`])]).map(([value, name]) => [`@stage ${value}:neutral\n`, name]),
+          ...story.characters.flatMap(({ id, name }) => [[id, name], ...outfitsOf(id).map((outfit) => [`${id}.${outfit}`, `${name}, ${outfit === "home" ? "at home" : outfit === "white" ? "in white" : "dressed up"}`])]).map(([value, name]) => [`@stage ${value}:neutral\n`, name]),
           ["@stage\n", "Nobody"],
         ], insert),
         button("Move to…", async () => {

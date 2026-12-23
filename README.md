@@ -2,7 +2,7 @@
 
 A visual novel for the browser. Five women have asked you a question. You've answered every one of them with *maybe*, and they've all given you until Friday.
 
-It runs on phones, tablets and computers, needs no build step and has no dependencies. All the art is drawn in code.
+It runs on phones, tablets and computers, needs no build step and has no dependencies. The art was made with an image model, from the prompts in [tools/art](tools/art/prompts.md).
 
 - **Play:** <https://seaboiii.github.io/visual_novel/>
 - **86 scenes, 15 endings, about 25 minutes a playthrough.** Each ending is a postcard, and a blank one gives you a hint.
@@ -91,7 +91,7 @@ A condition is made of these, joined with `&`, `|`, `!` and brackets:
   "scenes": {
     "g_seat": {
       "label": "Chapter Five", "title": "One Chair", "place": "Table four",
-      "bg": "gala",               // a drawn place, or use "image": "images/gala.jpg"
+      "bg": "gala",               // a painted place, or use "image": "images/gala.jpg"
       "skip": [{ "if": "!invited", "to": "g_speech" }],
       "enter": [{ "if": "late", "effects": { "trust": { "kira": -4 } }, "set": ["was_late"] }],
       "text": "…",
@@ -109,7 +109,7 @@ A condition is made of these, joined with `&`, `|`, `!` and brackets:
 ## Check it
 
 ```bash
-node tools/check.mjs    # broken links, conditions and names; 1,500 playthroughs; contrast
+node tools/check.mjs    # broken links, conditions and names; 1,500 playthroughs; contrast; missing art
 node --test             # the engine
 ```
 
@@ -123,7 +123,10 @@ These need Node 20 or newer. Both run before every deploy, and a failure stops i
 | `assets/js/engine.js` | The rules: script, conditions, choices, saves. No page needed. |
 | `assets/js/player.js`, `stage.js`, `panel.js` | The game, its picture, and its menus |
 | `assets/js/editor/` | The editor |
-| `assets/js/art/` | The places and the portraits |
+| `assets/js/art/` | Lists the places, with their colours, and the people, with their outfits and expressions |
+| `assets/art/` | The paintings |
+| `tools/art/` | The originals, the prompts and the scripts that made the paintings |
+| `sw.js` | Keeps the game and its art for playing offline |
 | `assets/js/check.js` | What the editor and `tools/check.mjs` warn about |
 | `server.py` | Serves the files and lets the editor save. Only this computer can save. |
 

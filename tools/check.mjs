@@ -4,7 +4,10 @@
 // Fails on anything that would break a playthrough, or an ending no one can reach.
 
 import { checkStory } from "../assets/js/check.js";
-import { SCENERY, scenery } from "../assets/js/art/scenery.js";
+import { existsSync, readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
+import { outfitsOf, portraitFiles } from "../assets/js/art/portraits.js";
+import { SCENERY, painting, scenery, sketch } from "../assets/js/art/scenery.js";
 import { loadStory, playthrough, random } from "./lib.mjs";
 
 const options = process.argv.slice(2);
@@ -37,6 +40,24 @@ for (const { id } of SCENERY) {
       failed = true;
       console.log(`error   ${id}: ${name} on band is ${ratio.toFixed(1)}:1, and needs ${needed}:1`);
     }
+  }
+}
+
+// Every painting has to exist, and everything has to be there for offline play.
+const root = new URL("../", import.meta.url);
+const worker = readFileSync(new URL("sw.js", root), "utf8");
+const offline = new Set(runInNewContext(`${worker}; [...FILES, ...ART]`, { self: { addEventListener() {} } }));
+const art = [
+  ...SCENERY.flatMap(({ id }) => [painting(id), sketch(id)]),
+  ...story.characters.flatMap(({ id }) => ["", ...outfitsOf(id)].flatMap((outfit) => portraitFiles(id, outfit))),
+];
+for (const file of new Set([...art, ...offline])) {
+  if (!existsSync(new URL(file, root))) {
+    failed = true;
+    console.log(`error   ${file} is missing`);
+  } else if (!offline.has(file)) {
+    failed = true;
+    console.log(`error   sw.js doesn't list ${file}, so it won't be there offline`);
   }
 }
 

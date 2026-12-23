@@ -6,8 +6,8 @@ import { sceneryThumb, hasScenery } from "./art/scenery.js";
 import { h, $, rich } from "./dom.js";
 import { store } from "./store.js";
 
-export const thumbnail = (bg, viewBox) =>
-  hasScenery(bg) ? h("div.thumb", { svg: sceneryThumb(bg, viewBox) }) : h("div.thumb");
+export const thumbnail = (bg) =>
+  hasScenery(bg) ? h("div.thumb", { svg: sceneryThumb(bg) }) : h("div.thumb");
 
 const UNDO = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 4 10l5 5M4 10h10a5.500 5.500 0 0 1 0 11h-3"/></svg>';
 
@@ -45,7 +45,7 @@ export function postcard(id, scene, character, found) {
       h("i.postcard__lines", { ariaHidden: "true" }));
   }
   return h("div.postcard", {},
-    thumbnail(bg, "350 150 900 600"),
+    thumbnail(bg),
     h("strong.postcard__title", scene.title),
     character
       ? h("span.postcard__stamp", { svg: avatar(cast, { expression: /_yes$/.test(id) ? "laugh" : "soft" }), style: `--stamp:${character.color}` })
@@ -170,7 +170,7 @@ export class Panel {
       const mine = index !== null;
       const actor = characters.find(({ id }) => id === save?.who);
       return h("li.slot", { class: save ? "" : "is-empty" },
-        h("div.slot__art", save ? thumbnail(save.bg, "350 180 900 600") : null, actor ? h("span.slot__who", { svg: avatar(actor.id, { expression: "warm" }) }) : null),
+        h("div.slot__art", save ? thumbnail(save.bg) : null, actor ? h("span.slot__who", { svg: avatar(actor.id, { expression: "warm" }) }) : null),
         h("div.slot__text", h("b", save ? save.title : "Empty"), h("span", save ? `${save.label}. ${when(save.time)}` : name)),
         h("div.slot__actions",
           save ? h("button", { type: "button", onclick: () => this.player.load(save) }, "Load") : null,
@@ -262,7 +262,7 @@ export class Panel {
             .map(([key, text]) => h("div", h("dt", key), h("dd", text))))),
         h("section.help__keys", h("h3", "Keyboard"),
           h("dl", keys.map(([text, ...names]) => h("div", h("dt", names.map((name) => h("kbd", name))), h("dd", text)))))),
-      h("p.panel__note.is-small", "Made with hand-drawn code. ", h("a", { href: "editor.html" }, "Open the story editor")),
+      h("p.panel__note.is-small", "The pictures were made with an image model. ", h("a", { href: "editor.html" }, "Open the story editor")),
     ];
   }
 }

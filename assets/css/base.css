@@ -40,6 +40,15 @@ h1, h2, h3, p, ul, ol, dl, dd, fieldset, legend { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 fieldset { border: 0; min-width: 0; }
 svg, img, canvas { display: block; }
+
+/* small copies of the art, for menus and the editor */
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.bust { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; }
+.bust .figure { position: absolute; inset: 0 auto auto var(--x); width: var(--w); aspect-ratio: 4 / 5; transform: translateY(var(--y)); }
+.figure { position: absolute; inset: 0; }
+.figure img { width: 100%; height: 100%; }
+.figure__face, .figure__blink { position: absolute; background-size: 400% 300%; }
+.figure__blink { display: none; }
 [hidden] { display: none !important; }
 
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -52,4 +61,3 @@ kbd {
 }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
 ::selection { background: var(--accent); color: var(--band); }
-.blink { display: none; }
