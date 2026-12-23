@@ -1,13 +1,16 @@
-# cut.py in.png out.webp g|m [height]
-# Remove a flat green (g) or magenta (m) background. Pixels the background has
-# tinted take the colour of the nearest clean one, so no coloured rim is left.
+# python3 tools/art/cut.py in.png out.webp g      (g green, m magenta background)
+#
+# Cuts a woman out of her flat background. All the sheets share one framing, with
+# heads of the same size on the same line, so nothing is moved or scaled: that is
+# what lets the five stand side by side. Pictures edited from a sheet keep it.
 import os, sys
 import numpy as np
 from PIL import Image
-from scipy.ndimage import binary_erosion, distance_transform_edt, gaussian_filter, label
+from scipy.ndimage import distance_transform_edt, gaussian_filter, label
+
+SHOWN = 1280 / 1536  # below this the game never shows her
 
 src, out, key = sys.argv[1:4]
-height = int(sys.argv[4]) if len(sys.argv) > 4 else 1200
 a = np.asarray(Image.open(src).convert("RGB")).astype(float) / 255
 r, g, b = a[..., 0], a[..., 1], a[..., 2]
 k = g - np.maximum(r, b) if key == "g" else np.minimum(r, b) - g
@@ -38,11 +41,14 @@ allowed = near[..., 1] - np.maximum(near[..., 0], near[..., 2]) if key == "g" el
 extra = np.where(beside, np.clip(spill - np.clip(allowed, 0, .06), 0, 1), 0)
 if key == "g":
     c[..., 1] -= extra
+    # green mixed into a warm rim light turns it yellow-green
+    warm = beside & (c[..., 0] > c[..., 2])
+    c[..., 1] = np.where(warm, np.minimum(c[..., 1], .88 * c[..., 0] + .12 * c[..., 2]), c[..., 1])
 else:
     c[..., 0] -= extra
     c[..., 2] -= extra
 c = c.clip(0, 1)
 image = Image.fromarray((np.dstack([c, alpha]) * 255).round().astype("uint8"), "RGBA")
-image = image.resize((round(image.width * height / image.height), height), Image.LANCZOS)
-image.save(out, quality=88, method=6)
+image = image.crop((0, 0, image.width, round(image.height * SHOWN)))
+image.save(out, quality=86, method=6)
 print(out, image.size, os.path.getsize(out))

@@ -30,11 +30,16 @@ The art is drawn in code. The owner wants painted images made with Codex CLI, wh
 
 **Make one picture.** `codex exec --skip-git-repo-check --sandbox read-only -C <empty folder> - < prompt.txt`. Start the prompt with `$imagegen Make exactly one image with the built-in image generation tool, then stop.` Files land in `~/.codex/generated_images/`. Pictures use up the plan's limits several times faster than text, so do a few at a time and commit as you go.
 
-**Style, the same words every time.** "Modern hand-painted gouache illustration, like a mid-century travel poster crossed with a contemporary animated film background. Confident flat shapes with visible dry-brush texture at the edges, strong silhouettes, atmospheric depth, soft directional light. Not photorealistic, not 3D, not anime." Then the place's palette, "no people, no text, no watermark, no border", and "calm and uncluttered in the middle and lower-middle, where characters will stand". Landscape 3:2.
+**Style.** The owner chose a painted webtoon look, and wants everyone to look drawn by one artist. Flat gouache faces and semi-realistic ones were turned down. So nothing is painted from words alone: always attach `tools/art/sheets/cast.webp`, which holds all five women. `tools/art/prompts.md` has the prompts that worked.
+
+- One light for everyone and everywhere: soft and warm from the upper left, muted plum shadows, a thin pale rim on the right. No coloured rim lights.
+- Each woman's sheet, `tools/art/sheets/<id>.webp`, has the same framing, so the heads match. Edit from it and keep that framing. Never scale one woman on her own.
+- `python3 tools/art/cut.py in.png out.webp g` cuts one out (`m` for a magenta background, which Dasha and Suhaila have). It needs numpy, scipy and Pillow.
+- Every woman is beautiful, with a presence of her own that comes from her pose, look and clothes. Kira is East Asian.
 
 **Steps.**
 
-1. Agree on the five faces with the owner. They turned down flat gouache faces: they want every woman beautiful, with a presence of her own, and Kira East Asian. All five are painted in two styles for them to choose from, in `tools/art/options/`: `a` is a semi-realistic painting, `b` is a webtoon look. `tools/art/people.py` writes the prompts. `tools/art/cut.py in.png out.webp g` (`m` for a magenta background) cuts one out, and needs numpy, scipy and Pillow. Once they choose, delete the other style and the losing prompts. The game doesn't use any of them yet.
+1. Agree on the cast with the owner. Their usual clothes are cut out in `assets/art/people/<id>.webp`. The game doesn't use them yet.
 2. Paint the 26 places listed by `SCENERY` in `scenery.js`. Keep each one's colours close to its inks. Pictures come out at 1536 × 1024. Save as WebP at quality 0.82, about 200 KB, in `assets/art/places/<id>.webp`.
 3. Let a place have a painting: a set of ids in `scenery.js`, used by `Stage.#setBackground`, `sceneryThumb` and the postcards. A scene's `image` field covers the whole scene, so it can't follow `@bg` changes. Keep the drawn version as the fallback, and preload the next place.
 4. Paint the five women only as a full set, so that the styles match: every expression in `EXPRESSION_NAMES` and every outfit. Make one approved sheet per person first, then edit from it so that the face stays the same. Ask for a flat, solid background and cut it out.
