@@ -1,77 +1,57 @@
-﻿<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Novel Choices</title>
-    <link rel="stylesheet" href="assets/css/style.css" />
-  </head>
-  <body>
-    <main class="app" aria-live="polite">
-      <header class="hero">
-        <div class="hero__title">
-          <h1>Branches of the Heart</h1>
-          <p class="tagline">
-            On the night a choice can’t be postponed any longer, a Singaporean engineer lies awake with his phone face-down—five names pressing into a single decision. His memories play out of order: a brilliant boss who respects competence like truth, a preschool teacher whose warmth feels like home, a Kazakh traveller in Sapa who turns mist into permanence, a close friend who knows his patterns and still chooses gentleness, and an ex-nurse he once loved—re-met by fate on a sacred journey in Mecca.
-            <br />
-            In a story built on branching choices, every moment shifts three invisible meters—Affection, Trust, and Tension—and the ending isn’t decided by love alone, but by whether he becomes someone safe to choose.
-          </p>
-        </div>
-        <div class="meters meters--horizontal" id="meters"></div>
-      </header>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Crosswinds in Sapa</title>
+  <meta name="description" content="A visual novel about five messages, one week, and learning which way to lean.">
+  <meta name="theme-color" content="#0f2f2c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta property="og:title" content="Crosswinds in Sapa">
+  <meta property="og:description" content="Five messages. One week. No “or”.">
+  <meta property="og:type" content="website">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+  <link rel="preload" href="assets/fonts/phudu.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="data/story.json" as="fetch" crossorigin>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/player.css">
+  <script type="module" src="assets/js/player.js"></script>
+</head>
+<body>
+  <div class="app" id="app" data-screen="loading">
+    <div id="stage" aria-hidden="true"></div>
 
-      <section class="scene">
-        <div class="scene__content">
-          <p class="scene__label" id="sceneLabel">Prologue</p>
-          <h2 class="scene__title" id="sceneTitle">Loading...</h2>
-          <img class="scene__image" id="sceneImage" alt="" />
-          <p class="scene__text" id="sceneText"></p>
-        </div>
+    <div class="chips" id="chips" role="status"></div>
 
-        <div class="choices" id="choices"></div>
-      </section>
+    <section class="title" id="title" aria-labelledby="title-name" hidden>
+      <h1 class="title__name" id="title-name"><span>Crosswinds</span> <span>in Sapa</span></h1>
+      <div class="title__band">
+        <p class="title__tag" id="title-tag"></p>
+        <nav class="title__menu" id="title-menu" aria-label="Main menu"></nav>
+      </div>
+    </section>
 
-      <section class="log" aria-label="Story log">
-        <div class="log__header">
-          <h3>Story Log</h3>
-          <div class="log__actions">
-            <button id="backBtn" class="btn btn--ghost" type="button">Back</button>
-            <button id="cluesBtn" class="btn btn--ghost" type="button">Show Clues</button>
-            <button id="restartBtn" class="btn btn--ghost" type="button">Restart</button>
-          </div>
-        </div>
-        <ol class="log__list" id="logList"></ol>
-        <div class="save-slots" id="saveSlots">
-          <div class="save-slot">
-            <span>Slot 1</span>
-            <span class="save-slot__time" data-slot-time="1">Empty</span>
-            <button class="btn btn--ghost" data-save-slot="1">Save</button>
-            <button class="btn btn--ghost" data-load-slot="1">Load</button>
-            <button class="btn btn--ghost" data-clear-slot="1">Clear</button>
-          </div>
-          <div class="save-slot">
-            <span>Slot 2</span>
-            <span class="save-slot__time" data-slot-time="2">Empty</span>
-            <button class="btn btn--ghost" data-save-slot="2">Save</button>
-            <button class="btn btn--ghost" data-load-slot="2">Load</button>
-            <button class="btn btn--ghost" data-clear-slot="2">Clear</button>
-          </div>
-          <div class="save-slot">
-            <span>Slot 3</span>
-            <span class="save-slot__time" data-slot-time="3">Empty</span>
-            <button class="btn btn--ghost" data-save-slot="3">Save</button>
-            <button class="btn btn--ghost" data-load-slot="3">Load</button>
-            <button class="btn btn--ghost" data-clear-slot="3">Clear</button>
-          </div>
-        </div>
-      </section>
+    <main class="band" id="band" aria-label="Story" hidden>
+      <div class="band__progress" id="progress" aria-hidden="true"><i></i></div>
+      <header class="band__meta" id="meta"></header>
+      <div class="band__page" id="page">
+        <div class="band__text" id="text" aria-live="polite"></div>
+        <div class="band__choices" id="choices" role="group" aria-label="What do you do?"></div>
+      </div>
+      <div class="band__controls" id="controls" role="toolbar" aria-label="Reading controls"></div>
     </main>
 
-    <footer class="footer">
-      <p>Deploy on GitHub Pages. Edit the story in <code>data/story.js</code>.</p>
-    </footer>
+    <div class="card" id="card" role="status" hidden></div>
+    <section class="finale" id="finale" aria-label="Ending" tabindex="-1" hidden></section>
+  </div>
 
-    <script src="data/story.js"></script>
-    <script src="assets/js/script.js"></script>
-  </body>
+  <dialog class="panel" id="panel" aria-label="Menu"></dialog>
+  <dialog class="ask" id="ask"></dialog>
+
+  <noscript><p class="noscript">This story needs JavaScript to run.</p></noscript>
+</body>
 </html>
