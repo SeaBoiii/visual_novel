@@ -18,7 +18,9 @@ A visual novel: static site, vanilla ES modules, no build step, no dependencies.
 - The reader can go back past any choice, and return to any chapter from an ending.
 - The story before the rewrite is in git at `c150995`.
 - "Dasha" has no surname: the old one belonged to a real public figure. Keep every character fictional, and never ask an image model for a real person's likeness.
-- Almahirah and Jannah both wear the hijab, in every picture.
+- Suhaila and Jannah both wear the hijab, in every picture.
+- Suhaila was called Almahirah until the painted art began. `store.js` renames her in older saves.
+- The owner sent photos of women as references. At least one is a real person, so only hair, fringe, collar and jewellery were borrowed. Never upload the photos or match their faces.
 
 ## Next: painted art
 
@@ -32,7 +34,7 @@ The art is drawn in code. The owner wants painted images made with Codex CLI, wh
 
 **Steps.**
 
-1. Agree on the style with the owner, from `pass.webp`. Then paint one woman in front of it and agree on that too.
+1. Agree on the five faces with the owner. They turned down flat gouache faces: they want every woman beautiful, with a presence of her own, and Kira East Asian.
 2. Paint the 26 places listed by `SCENERY` in `scenery.js`. Keep each one's colours close to its inks. Pictures come out at 1536 × 1024. Save as WebP at quality 0.82, about 200 KB, in `assets/art/places/<id>.webp`.
 3. Let a place have a painting: a set of ids in `scenery.js`, used by `Stage.#setBackground`, `sceneryThumb` and the postcards. A scene's `image` field covers the whole scene, so it can't follow `@bg` changes. Keep the drawn version as the fallback, and preload the next place.
 4. Paint the five women only as a full set, so that the styles match: every expression in `EXPRESSION_NAMES` and every outfit. Make one approved sheet per person first, then edit from it so that the face stays the same. Ask for a flat, solid background and cut it out.

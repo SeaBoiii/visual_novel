@@ -68,7 +68,7 @@ Say it, then. No *or*.
 |---|---|
 | `Name (expression): “…”` | Someone speaks. Without quotation marks, it's something they do. |
 | `Name [text]:` and `Name [voice]:` | A message, or a voice note |
-| `@stage kira:amused almah.home:soft` | Who's there: `person.outfit:expression`. On its own, it clears the stage. |
+| `@stage kira:amused suhaila.home:soft` | Who's there: `person.outfit:expression`. On its own, it clears the stage. |
 | `@bg place` | Move somewhere else, mid-scene |
 | `[if condition]` | Show the line only if the condition holds |
 | `*words*` | Italics |

@@ -39,8 +39,8 @@
       "waiting": "Waiting for you to confirm supper."
     },
     {
-      "id": "almah",
-      "name": "Almahirah",
+      "id": "suhaila",
+      "name": "Suhaila",
       "color": "#2f7f80",
       "role": "Someone you nearly married",
       "bio": "A nurse on the children's ward. Asks one question at a time.",
@@ -104,21 +104,21 @@
       "jannah": 35,
       "dasha": 35,
       "xinyi": 35,
-      "almah": 35
+      "suhaila": 35
     },
     "trust": {
       "kira": 30,
       "jannah": 30,
       "dasha": 30,
       "xinyi": 30,
-      "almah": 30
+      "suhaila": 30
     },
     "tension": {
       "kira": 20,
       "jannah": 20,
       "dasha": 20,
       "xinyi": 20,
-      "almah": 20
+      "suhaila": 20
     }
   },
   "start": "p_pass",
@@ -201,11 +201,11 @@
       "title": "Five Messages",
       "place": "Bedok · Thursday, near midnight",
       "bg": "bedroom",
-      "text": "[if !seen.hub] Five names, stacked in the order they gave up waiting.\n[if seen.hub & !(seen.m_kira & seen.m_jannah & seen.m_dasha & seen.m_xinyi & seen.m_almah)] You're not going to sleep. You may as well be honest about that, at least.",
+      "text": "[if !seen.hub] Five names, stacked in the order they gave up waiting.\n[if seen.hub & !(seen.m_kira & seen.m_jannah & seen.m_dasha & seen.m_xinyi & seen.m_suhaila)] You're not going to sleep. You may as well be honest about that, at least.",
       "next": [
         {
           "to": "c1_end",
-          "if": "seen.m_kira & seen.m_jannah & seen.m_dasha & seen.m_xinyi & seen.m_almah"
+          "if": "seen.m_kira & seen.m_jannah & seen.m_dasha & seen.m_xinyi & seen.m_suhaila"
         }
       ],
       "choices": [
@@ -234,10 +234,10 @@
           "if": "!seen.m_xinyi"
         },
         {
-          "text": "Almahirah, 11.46 pm.",
-          "who": "almah",
-          "next": "m_almah",
-          "if": "!seen.m_almah"
+          "text": "Suhaila, 11.46 pm.",
+          "who": "suhaila",
+          "next": "m_suhaila",
+          "if": "!seen.m_suhaila"
         }
       ]
     },
@@ -469,54 +469,54 @@
         }
       ]
     },
-    "m_almah": {
+    "m_suhaila": {
       "label": "Chapter One",
       "title": "The Courtyard",
       "place": "Mecca · in March",
       "bg": "bedroom",
-      "text": "Almahirah [text]: Shift just ended. Did you sleep? Did you pray?\n@bg haram\n@stage almah.white:neutral\n\nTen years ago you were twenty-four and you were going to marry her. She's a year younger than you, and has always seemed the elder.\n\nThen you didn't, and it was your fault, and the two of you never spoke of it. You avoided each other for ten years on an island fifty kilometres wide. That takes real effort.\n\nIn March your mother sent you on umrah because you looked, she said, like a screensaver. On the fourth night you saw a woman in the courtyard kneeling to put an old man's slipper back on his foot. She looked up.\n\nAlmahirah (serious): “I'm here for my father,” she said, once the hellos were done with. “He passed two years ago. I'm doing his for him.”\n\nYou said that you were sorry. You said it about her father.\n\nAlmahirah (soft): “What kind of man are you now,” she asked, “when nobody's watching?”\n@bg bedroom\n@stage\n\nYou're still drafting the answer.",
+      "text": "Suhaila [text]: Shift just ended. Did you sleep? Did you pray?\n@bg haram\n@stage suhaila.white:neutral\n\nTen years ago you were twenty-four and you were going to marry her. She's a year younger than you, and has always seemed the elder.\n\nThen you didn't, and it was your fault, and the two of you never spoke of it. You avoided each other for ten years on an island fifty kilometres wide. That takes real effort.\n\nIn March your mother sent you on umrah because you looked, she said, like a screensaver. On the fourth night you saw a woman in the courtyard kneeling to put an old man's slipper back on his foot. She looked up.\n\nSuhaila (serious): “I'm here for my father,” she said, once the hellos were done with. “He passed two years ago. I'm doing his for him.”\n\nYou said that you were sorry. You said it about her father.\n\nSuhaila (soft): “What kind of man are you now,” she asked, “when nobody's watching?”\n@bg bedroom\n@stage\n\nYou're still drafting the answer.",
       "choices": [
         {
           "text": "“No, and no. But I'm up, so I'll go and pray.”",
           "next": "hub",
           "effects": {
             "affection": {
-              "almah": 3
+              "suhaila": 3
             },
             "trust": {
-              "almah": 7
+              "suhaila": 7
             },
             "tension": {
-              "almah": -1
+              "suhaila": -1
             }
           },
-          "reply": "Almahirah [text]: Good. Then sleep."
+          "reply": "Suhaila [text]: Good. Then sleep."
         },
         {
           "text": "“How was the shift?”",
           "next": "hub",
           "effects": {
             "affection": {
-              "almah": 6
+              "suhaila": 6
             },
             "trust": {
-              "almah": 3
+              "suhaila": 3
             }
           },
-          "reply": "Almahirah [text]: Long. A small boy asked if I was a doctor or a cook. Thank you for asking."
+          "reply": "Suhaila [text]: Long. A small boy asked if I was a doctor or a cook. Thank you for asking."
         },
         {
           "text": "“All good! You?”",
           "next": "hub",
           "effects": {
             "trust": {
-              "almah": -3
+              "suhaila": -3
             },
             "tension": {
-              "almah": 3
+              "suhaila": 3
             }
           },
-          "reply": "Almahirah [text]: Okay.\nShe has a way of typing a full stop."
+          "reply": "Suhaila [text]: Okay.\nShe has a way of typing a full stop."
         }
       ]
     },
@@ -556,9 +556,9 @@
           "next": "w_dasha"
         },
         {
-          "text": "The hospital. Almahirah has a break at nine.",
-          "who": "almah",
-          "next": "w_almah"
+          "text": "The hospital. Suhaila has a break at nine.",
+          "who": "suhaila",
+          "next": "w_suhaila"
         }
       ]
     },
@@ -594,10 +594,10 @@
           "if": "!seen.w_dasha"
         },
         {
-          "text": "The hospital, at nine, when Almahirah has her break.",
-          "who": "almah",
-          "next": "w_almah",
-          "if": "!seen.w_almah"
+          "text": "The hospital, at nine, when Suhaila has her break.",
+          "who": "suhaila",
+          "next": "w_suhaila",
+          "if": "!seen.w_suhaila"
         }
       ]
     },
@@ -634,9 +634,9 @@
         },
         {
           "text": "The hospital, at nine.",
-          "who": "almah",
-          "next": "w_almah",
-          "if": "!seen.w_almah"
+          "who": "suhaila",
+          "next": "w_suhaila",
+          "if": "!seen.w_suhaila"
         }
       ]
     },
@@ -1099,120 +1099,120 @@
         }
       ]
     },
-    "w_almah": {
+    "w_suhaila": {
       "label": "Chapter Two",
       "title": "Twenty Minutes",
       "place": "Ward 7 · 9 pm",
       "bg": "hospital",
-      "text": "Visiting hours are over, so they print you a sticker with the time on it and let you wait outside Ward 7.\n@stage almah:tired\n\nAlmahirah (tired): “You're early,” she says. It's nine exactly. “For you, that's early.”\n\nShe's got twenty minutes and a packet of crackers. She gives you half. It occurs to you that women have been handing you half of things all your life.\n\nDown the corridor a mother's asleep in a chair with her work shoes on. Almahirah goes and puts a blanket over her, comes back, and carries on with the same sentence.\n\nAlmahirah (neutral): “That's what Mercy Night's for. Parents who can't take leave to sit with them. Some of these children have a whole night to get through, and there's nobody there.”",
+      "text": "Visiting hours are over, so they print you a sticker with the time on it and let you wait outside Ward 7.\n@stage suhaila:tired\n\nSuhaila (tired): “You're early,” she says. It's nine exactly. “For you, that's early.”\n\nShe's got twenty minutes and a packet of crackers. She gives you half. It occurs to you that women have been handing you half of things all your life.\n\nDown the corridor a mother's asleep in a chair with her work shoes on. Suhaila goes and puts a blanket over her, comes back, and carries on with the same sentence.\n\nSuhaila (neutral): “That's what Mercy Night's for. Parents who can't take leave to sit with them. Some of these children have a whole night to get through, and there's nobody there.”",
       "choices": [
         {
           "text": "“How do you do this every night?”",
-          "next": "w_almah2",
+          "next": "w_suhaila2",
           "effects": {
             "affection": {
-              "almah": 5
+              "suhaila": 5
             },
             "trust": {
-              "almah": 3
+              "suhaila": 3
             }
           },
-          "reply": "Almahirah (tired): “It's mostly shoes,” she says. “Good shoes, and not taking it home.” She considers the cracker. “I manage the shoes.”"
+          "reply": "Suhaila (tired): “It's mostly shoes,” she says. “Good shoes, and not taking it home.” She considers the cracker. “I manage the shoes.”"
         },
         {
           "text": "“Does anybody in there want company now?”",
-          "next": "w_almah2",
+          "next": "w_suhaila2",
           "effects": {
             "affection": {
-              "almah": 5
+              "suhaila": 5
             },
             "trust": {
-              "almah": 8
+              "suhaila": 8
             },
             "tension": {
-              "almah": -2
+              "suhaila": -2
             }
           },
           "set": [
             "bed_four"
           ],
-          "reply": "There's a boy in bed four who can't sleep. You read him the only thing you have on you, which is a runbook for database failover. He's gone by step six.\nAlmahirah (warm): She's been watching through the glass. “That,” she says, “is the most use that document will ever be.”"
+          "reply": "There's a boy in bed four who can't sleep. You read him the only thing you have on you, which is a runbook for database failover. He's gone by step six.\nSuhaila (warm): She's been watching through the glass. “That,” she says, “is the most use that document will ever be.”"
         },
         {
           "text": "Tell her about Seoul.",
-          "next": "w_almah2",
+          "next": "w_suhaila2",
           "effects": {
             "affection": {
-              "almah": 1
+              "suhaila": 1
             },
             "trust": {
-              "almah": 8
+              "suhaila": 8
             },
             "tension": {
-              "almah": 2
+              "suhaila": 2
             }
           },
           "set": [
-            "told_almah"
+            "told_suhaila"
           ],
-          "reply": "Almahirah (serious): “Do you want me to say go, or stay?”\nYou: “I want you to say something.”\nAlmahirah (soft): “Then I'll say that you told me,” she says. “Last time I had to find out.”"
+          "reply": "Suhaila (serious): “Do you want me to say go, or stay?”\nYou: “I want you to say something.”\nSuhaila (soft): “Then I'll say that you told me,” she says. “Last time I had to find out.”"
         }
       ]
     },
-    "w_almah2": {
+    "w_suhaila2": {
       "label": "Chapter Two",
       "title": "Twenty Minutes",
       "place": "Ward 7 · 9.16 pm",
       "bg": "hospital",
-      "text": "@stage almah:guarded\nShe folds the cracker packet into a small square, and then into a smaller one.\n\nAlmahirah (guarded): “My mother knows that I met you in Mecca. My cousin can't keep a thing to herself.” She folds it again. “She'd like you to come and eat with us. Wednesday. She said eight o'clock.”\n\nShe says it to the cracker packet. You both know about eight o'clock.\n\nTen years ago it was a Saturday. You were meant to come at eight, and ask her father. You didn't. At half past nine you sent a text that said something had come up at work.",
+      "text": "@stage suhaila:guarded\nShe folds the cracker packet into a small square, and then into a smaller one.\n\nSuhaila (guarded): “My mother knows that I met you in Mecca. My cousin can't keep a thing to herself.” She folds it again. “She'd like you to come and eat with us. Wednesday. She said eight o'clock.”\n\nShe says it to the cracker packet. You both know about eight o'clock.\n\nTen years ago it was a Saturday. You were meant to come at eight, and ask her father. You didn't. At half past nine you sent a text that said something had come up at work.",
       "choices": [
         {
           "text": "“I'll be there at eight.”",
           "next": "w_next",
           "effects": {
             "affection": {
-              "almah": 5
+              "suhaila": 5
             },
             "trust": {
-              "almah": 6
+              "suhaila": 6
             },
             "tension": {
-              "almah": 2
+              "suhaila": 2
             }
           },
           "set": [
             "promised_eight"
           ],
-          "reply": "Almahirah (neutral): She looks at you the way she might look at a chart. “I won't tell her,” she says, “until I see you come out of the lift.”"
+          "reply": "Suhaila (neutral): She looks at you the way she might look at a chart. “I won't tell her,” she says, “until I see you come out of the lift.”"
         },
         {
           "text": "“I don't think I deserve your mother's cooking.”",
           "next": "w_next",
           "effects": {
             "affection": {
-              "almah": 2
+              "suhaila": 2
             },
             "trust": {
-              "almah": 5
+              "suhaila": 5
             }
           },
-          "reply": "Almahirah (amused): “Nobody does. That's not why she cooks.” She gets up. “The door's open. That's all I was asked to say.”"
+          "reply": "Suhaila (amused): “Nobody does. That's not why she cooks.” She gets up. “The door's open. That's all I was asked to say.”"
         },
         {
           "text": "“Let me check what's on, on Wednesday.”",
           "next": "w_next",
           "effects": {
             "affection": {
-              "almah": -2
+              "suhaila": -2
             },
             "trust": {
-              "almah": -6
+              "suhaila": -6
             },
             "tension": {
-              "almah": 7
+              "suhaila": 7
             }
           },
-          "reply": "Almahirah (away): “Check,” she says. Her break's over. It had four minutes left in it."
+          "reply": "Suhaila (away): “Check,” she says. Her break's over. It had four minutes left in it."
         }
       ]
     },
@@ -1297,21 +1297,21 @@
           }
         },
         {
-          "if": "!seen.w_almah",
+          "if": "!seen.w_suhaila",
           "effects": {
             "affection": {
-              "almah": -2
+              "suhaila": -2
             },
             "trust": {
-              "almah": -2
+              "suhaila": -2
             },
             "tension": {
-              "almah": 5
+              "suhaila": 5
             }
           }
         }
       ],
-      "text": "Three out of five. In an exam that's a pass.\n\n[if !seen.w_kira] Kira [text]: Your slides are done. I did them.\n[if !seen.w_jannah] Jannah [text]: We got to 64 cards!! The aunties helped. Don't worry ok\n[if !seen.w_dasha] Dasha [text]: Fog is gone. You missed it. On Thursday I change planes in Singapore, fourteen hours. This is not a question.\n[if !seen.w_xinyi] Xin Yi [text]: there's birthday cake in your fridge. i used the key\n[if !seen.w_almah] Almahirah [text]: My mother says you may come and eat with us on Wednesday, at eight o'clock. I'm only passing it on.\n\nYou read them twice. Then you put the phone face down, and lie there next to it, like two people who've had a row.\n\nYou must sleep in the end, because at seventeen minutes past two it wakes you up.",
+      "text": "Three out of five. In an exam that's a pass.\n\n[if !seen.w_kira] Kira [text]: Your slides are done. I did them.\n[if !seen.w_jannah] Jannah [text]: We got to 64 cards!! The aunties helped. Don't worry ok\n[if !seen.w_dasha] Dasha [text]: Fog is gone. You missed it. On Thursday I change planes in Singapore, fourteen hours. This is not a question.\n[if !seen.w_xinyi] Xin Yi [text]: there's birthday cake in your fridge. i used the key\n[if !seen.w_suhaila] Suhaila [text]: My mother says you may come and eat with us on Wednesday, at eight o'clock. I'm only passing it on.\n\nYou read them twice. Then you put the phone face down, and lie there next to it, like two people who've had a row.\n\nYou must sleep in the end, because at seventeen minutes past two it wakes you up.",
       "next": "n_sev"
     },
     "n_sev": {
@@ -1678,12 +1678,12 @@
       "title": "Wednesday",
       "place": "Bedok · Wednesday, 6.15 pm",
       "bg": "corridor",
-      "text": "[if promised_eight & !cancelled] You told Almahirah that you'd be there at eight. It's quarter past six. You've been wearing the good shirt since four.\n[if !promised_eight] Almahirah's mother eats at eight on Wednesdays. The door's open. That's all anybody was asked to say.\n[if cancelled] Your ear's still warm from the phone. That's the evening free, then. You've paid for it.\n\n[if pigeon] Jannah [text]: Saw a pigeon at the bus stop. It looked like it had a meeting. (This is me texting you the pigeon)\n\nThe jackfruit has arrived. It's roughly the size of a child.",
+      "text": "[if promised_eight & !cancelled] You told Suhaila that you'd be there at eight. It's quarter past six. You've been wearing the good shirt since four.\n[if !promised_eight] Suhaila's mother eats at eight on Wednesdays. The door's open. That's all anybody was asked to say.\n[if cancelled] Your ear's still warm from the phone. That's the evening free, then. You've paid for it.\n\n[if pigeon] Jannah [text]: Saw a pigeon at the bus stop. It looked like it had a meeting. (This is me texting you the pigeon)\n\nThe jackfruit has arrived. It's roughly the size of a child.",
       "choices": [
         {
-          "text": "Go to Almahirah's mother's. Be there for eight.",
-          "who": "almah",
-          "next": "d_almah",
+          "text": "Go to Suhaila's mother's. Be there for eight.",
+          "who": "suhaila",
+          "next": "d_suhaila",
           "if": "!cancelled"
         },
         {
@@ -1726,10 +1726,10 @@
         {
           "effects": {
             "trust": {
-              "almah": 4
+              "suhaila": 4
             },
             "tension": {
-              "almah": 1
+              "suhaila": 1
             }
           },
           "set": [
@@ -1737,7 +1737,7 @@
           ]
         }
       ],
-      "text": "It rings for a long time. She'll be looking for her glasses, so that she can see who it is.\n\nMdm Rohani: “Ah,” says Almahirah's mother. “The boy.”\n\nYou're thirty-four. You tell her that you can't come tonight. You don't say that something came up. You say that you're trying to be in the right place this week, and you don't think you can do two of them properly.\n\nShe's quiet for a bit. There's a pan going somewhere behind her.\n\nMdm Rohani: “Last time,” she says, “I heard it from the clock.” The pan gets turned down. “Thank you for ringing. Rendang can keep.”",
+      "text": "It rings for a long time. She'll be looking for her glasses, so that she can see who it is.\n\nMdm Rohani: “Ah,” says Suhaila's mother. “The boy.”\n\nYou're thirty-four. You tell her that you can't come tonight. You don't say that something came up. You say that you're trying to be in the right place this week, and you don't think you can do two of them properly.\n\nShe's quiet for a bit. There's a pan going somewhere behind her.\n\nMdm Rohani: “Last time,” she says, “I heard it from the clock.” The pan gets turned down. “Thank you for ringing. Rendang can keep.”",
       "next": "wed"
     },
     "d_kira": {
@@ -2143,7 +2143,7 @@
         }
       ]
     },
-    "d_almah": {
+    "d_suhaila": {
       "label": "Chapter Four",
       "title": "Eight O'Clock",
       "place": "Tampines · Wednesday, 7.51 pm",
@@ -2155,20 +2155,20 @@
           ]
         }
       ],
-      "text": "Fifth floor, the end unit, with the jasmine. You're nine minutes early, so you stand by the lift and hold the jackfruit.\n\nAt one minute to eight you walk down the corridor. At eight, you knock.\n@bg kitchen\n@stage almah.home:surprised\n\nAlmahirah has the door open before you've put your hand down. She looks at you, and at the clock behind her, and at the jackfruit.\n\nAlmahirah (surprised): “That's a very large apology,” she says.\n\nHer mother sits you in a chair by the window, and nobody says whose chair it was. There's rendang, and a sour fish thing, and far too much rice. She wants to know what you do. You explain it, and she says, “So you're a sort of plumber,” and you find you've got no objection.\n\nIt's over the washing up that she tells you. She doesn't lower her voice for it.\n\nMdm Rohani: “He put on his good baju that night. The blue one. At nine I said, sit down lah, take it off. He said, traffic. At half past nine you sent your message. He said, give him until ten.”\n\nThe tap's still running. No one turns it off.\n@stage almah.home:hurt\n\nYou've been sorry for ten years, and it turns out you'd been sorry about the wrong thing. You had always pictured her face. You'd never once thought of an old man sitting by a window, dressed for you.",
+      "text": "Fifth floor, the end unit, with the jasmine. You're nine minutes early, so you stand by the lift and hold the jackfruit.\n\nAt one minute to eight you walk down the corridor. At eight, you knock.\n@bg kitchen\n@stage suhaila.home:surprised\n\nSuhaila has the door open before you've put your hand down. She looks at you, and at the clock behind her, and at the jackfruit.\n\nSuhaila (surprised): “That's a very large apology,” she says.\n\nHer mother sits you in a chair by the window, and nobody says whose chair it was. There's rendang, and a sour fish thing, and far too much rice. She wants to know what you do. You explain it, and she says, “So you're a sort of plumber,” and you find you've got no objection.\n\nIt's over the washing up that she tells you. She doesn't lower her voice for it.\n\nMdm Rohani: “He put on his good baju that night. The blue one. At nine I said, sit down lah, take it off. He said, traffic. At half past nine you sent your message. He said, give him until ten.”\n\nThe tap's still running. No one turns it off.\n@stage suhaila.home:hurt\n\nYou've been sorry for ten years, and it turns out you'd been sorry about the wrong thing. You had always pictured her face. You'd never once thought of an old man sitting by a window, dressed for you.",
       "choices": [
         {
           "text": "“I should have come. I was frightened, and I said it was work. I'm sorry, Makcik.”",
-          "next": "d_almah2",
+          "next": "d_suhaila2",
           "effects": {
             "affection": {
-              "almah": 4
+              "suhaila": 4
             },
             "trust": {
-              "almah": 11
+              "suhaila": 11
             },
             "tension": {
-              "almah": -7
+              "suhaila": -7
             }
           },
           "set": [
@@ -2178,16 +2178,16 @@
         },
         {
           "text": "Ask her what he was like.",
-          "next": "d_almah2",
+          "next": "d_suhaila2",
           "effects": {
             "affection": {
-              "almah": 7
+              "suhaila": 7
             },
             "trust": {
-              "almah": 7
+              "suhaila": 7
             },
             "tension": {
-              "almah": -5
+              "suhaila": -5
             }
           },
           "set": [
@@ -2197,77 +2197,77 @@
         },
         {
           "text": "Say that it was a long time ago.",
-          "next": "d_almah2",
+          "next": "d_suhaila2",
           "effects": {
             "affection": {
-              "almah": -4
+              "suhaila": -4
             },
             "trust": {
-              "almah": -7
+              "suhaila": -7
             },
             "tension": {
-              "almah": 7
+              "suhaila": 7
             }
           },
           "reply": "Mdm Rohani: “Yes,” she says pleasantly, and turns off the tap. “It was a Saturday.”"
         }
       ]
     },
-    "d_almah2": {
+    "d_suhaila2": {
       "label": "Chapter Four",
       "title": "Eight O'Clock",
       "place": "Tampines · Wednesday, 10.05 pm",
       "bg": "corridor_night",
-      "text": "@stage almah.home:tired\nShe sees you to the lift. It's five past ten. She's noticed that as well.\n\nAlmahirah (serious): “I forgave you years ago,” she says. “I'd like you to know that. It was good for my blood pressure. But people hear ‘forgive’ and they think they've been given back the key.”\n\nAlmahirah (soft): “I don't need any more sorry. I had a very clever, sorry young man. If I ever do this again I want somebody boring. I want eight o'clock, and then the next day, eight o'clock.”\n\nThe lift comes. It goes away again, empty.",
+      "text": "@stage suhaila.home:tired\nShe sees you to the lift. It's five past ten. She's noticed that as well.\n\nSuhaila (serious): “I forgave you years ago,” she says. “I'd like you to know that. It was good for my blood pressure. But people hear ‘forgive’ and they think they've been given back the key.”\n\nSuhaila (soft): “I don't need any more sorry. I had a very clever, sorry young man. If I ever do this again I want somebody boring. I want eight o'clock, and then the next day, eight o'clock.”\n\nThe lift comes. It goes away again, empty.",
       "choices": [
         {
           "text": "“I can do boring.”",
           "next": "d_next",
           "effects": {
             "affection": {
-              "almah": 7
+              "suhaila": 7
             },
             "trust": {
-              "almah": 6
+              "suhaila": 6
             },
             "tension": {
-              "almah": -2
+              "suhaila": -2
             }
           },
           "set": [
             "boring"
           ],
-          "reply": "Almahirah (amused): “You brought a jackfruit on a bus,” she says. But she holds on to the lift door for a while before she lets it close."
+          "reply": "Suhaila (amused): “You brought a jackfruit on a bus,” she says. But she holds on to the lift door for a while before she lets it close."
         },
         {
           "text": "“They've offered me two years in Seoul. You should know that before you say anything else.”",
           "next": "d_next",
-          "if": "!told_almah",
+          "if": "!told_suhaila",
           "effects": {
             "affection": {
-              "almah": 2
+              "suhaila": 2
             },
             "trust": {
-              "almah": 9
+              "suhaila": 9
             }
           },
           "set": [
-            "told_almah"
+            "told_suhaila"
           ],
-          "reply": "Almahirah (serious): She's silent for four floors' worth of lift.\nAlmahirah (soft): “You said it to my face,” she says. “Before. And not after.” It seems to matter to her more than the rest of it."
+          "reply": "Suhaila (serious): She's silent for four floors' worth of lift.\nSuhaila (soft): “You said it to my face,” she says. “Before. And not after.” It seems to matter to her more than the rest of it."
         },
         {
           "text": "“What if I'm not any good at it?”",
           "next": "d_next",
           "effects": {
             "affection": {
-              "almah": 3
+              "suhaila": 3
             },
             "trust": {
-              "almah": 5
+              "suhaila": 5
             }
           },
-          "reply": "Almahirah (warm): “Nobody's good at it,” she says. “They're just there.”"
+          "reply": "Suhaila (warm): “Nobody's good at it,” she says. “They're just there.”"
         }
       ]
     },
@@ -2302,13 +2302,13 @@
         {
           "effects": {
             "affection": {
-              "almah": -6
+              "suhaila": -6
             },
             "trust": {
-              "almah": -14
+              "suhaila": -14
             },
             "tension": {
-              "almah": 16
+              "suhaila": 16
             }
           },
           "set": [
@@ -2316,7 +2316,7 @@
           ]
         }
       ],
-      "text": "You're on your way up in the lift, still in the good shirt, when you take your phone out and find that you've typed *Something came up at wor*\n\nYou look at that for a while. You've written it before. It must have been in there all this time, waiting to be finished.\n\nYou delete it. You don't send anything in its place, and you know that's worse.\n\nAlmahirah [text]: My mother waited until ten. She says it runs in the family.",
+      "text": "You're on your way up in the lift, still in the good shirt, when you take your phone out and find that you've typed *Something came up at wor*\n\nYou look at that for a while. You've written it before. It must have been in there all this time, waiting to be finished.\n\nYou delete it. You don't send anything in its place, and you know that's worse.\n\nSuhaila [text]: My mother waited until ten. She says it runs in the family.",
       "next": [
         {
           "to": "g_airport",
@@ -2384,7 +2384,7 @@
           ]
         }
       ],
-      "text": "The chandelier's about the size of your flat. Under it, on fishing line, over every table, hang a hundred and twenty paper Saturns.\n\n[if seen.w_jannah] You recognise some of your own. They're the ones that look as if they've been sat on.\n\nYou do what you always do when you walk into a room, which is count the things that could go wrong. Kira's by the pillar, being civil to a minister. Xin Yi is over at Priya's table, making an entire law firm cry with laughter. Jannah's up a stepladder, showing Almahirah which way round a planet goes.\n\n[if dasha_here] Dasha is asking a waiter what's inside everything.\n\nYou've spent a year making sure that these people never had to turn up in the same sentence. They're getting on beautifully.",
+      "text": "The chandelier's about the size of your flat. Under it, on fishing line, over every table, hang a hundred and twenty paper Saturns.\n\n[if seen.w_jannah] You recognise some of your own. They're the ones that look as if they've been sat on.\n\nYou do what you always do when you walk into a room, which is count the things that could go wrong. Kira's by the pillar, being civil to a minister. Xin Yi is over at Priya's table, making an entire law firm cry with laughter. Jannah's up a stepladder, showing Suhaila which way round a planet goes.\n\n[if dasha_here] Dasha is asking a waiter what's inside everything.\n\nYou've spent a year making sure that these people never had to turn up in the same sentence. They're getting on beautifully.",
       "next": [
         {
           "to": "g_seat",
@@ -2450,7 +2450,7 @@
       "title": "Who's Here",
       "place": "Mercy Night · 8.15 pm",
       "bg": "gala",
-      "text": "@stage almah:neutral\nAlmahirah has come straight off the ward, in her uniform, and she has to be back by nine. She lowers the microphone. She waits for the forks to stop.\n\nAlmahirah (serious): “They've given me three minutes,” she says. “When a child wakes up in the night on my ward, they ask one thing. You'd think it would be, ‘Am I going to be all right?’ They hardly ever ask that. They ask, ‘Who's here?’”\n\nAlmahirah (soft): “So I tell them my name. It doesn't cure anything. But you'd be surprised how hard it is to find somebody who'll be there at three in the morning, and say who they are, and then be there again the night after.”\n\nAlmahirah (amused): “That's what we'd like from you, if you've got it.” She looks round at the tables. “We'd also like the money.”\n\nIt takes a second. Then up on her stepladder Jannah starts to clap, and then everybody does.\n\nYou're still clapping when a man you've only ever seen on a screen gets hold of the microphone.",
+      "text": "@stage suhaila:neutral\nSuhaila has come straight off the ward, in her uniform, and she has to be back by nine. She lowers the microphone. She waits for the forks to stop.\n\nSuhaila (serious): “They've given me three minutes,” she says. “When a child wakes up in the night on my ward, they ask one thing. You'd think it would be, ‘Am I going to be all right?’ They hardly ever ask that. They ask, ‘Who's here?’”\n\nSuhaila (soft): “So I tell them my name. It doesn't cure anything. But you'd be surprised how hard it is to find somebody who'll be there at three in the morning, and say who they are, and then be there again the night after.”\n\nSuhaila (amused): “That's what we'd like from you, if you've got it.” She looks round at the tables. “We'd also like the money.”\n\nIt takes a second. Then up on her stepladder Jannah starts to clap, and then everybody does.\n\nYou're still clapping when a man you've only ever seen on a screen gets hold of the microphone.",
       "next": "g_toast"
     },
     "g_toast": {
@@ -2502,21 +2502,21 @@
           }
         },
         {
-          "if": "!told_almah",
+          "if": "!told_suhaila",
           "effects": {
             "affection": {
-              "almah": -2
+              "suhaila": -2
             },
             "trust": {
-              "almah": -8
+              "suhaila": -8
             },
             "tension": {
-              "almah": 9
+              "suhaila": 9
             }
           }
         }
       ],
-      "text": "Raymond Goh: “While we've got this thing warm!” says Raymond Goh. “Some of you know we had an exciting Monday. Well, the young man who sorted it out, in his pyjamas, I'm told, is right here. And I'm *delighted* to say that he's our new head of Seoul! Two years! Stand up, stand up!”\n\nA spotlight wanders round the room, like something looking for an escaped prisoner. It finds you.\n\nKira has shut her eyes. She's the only one here who knows you haven't said yes.\n\n[if told_jannah] Jannah's clapping, and she means it, and she's wiping her face with her sleeve.\n[if !told_jannah] Jannah's clapping, because everybody round her is. Then it gets to her, and her hands slow down.\n[if told_xinyi] Xin Yi lifts her glass about an inch. *Breathe*, it says.\n[if !told_xinyi] Xin Yi has gone quite still. You watch her turn to Priya. You can read it from here. *Did you know?*\n[if dasha_here & told_dasha] “They didn't ask you first?” says Dasha, not at all quietly.\n[if dasha_here & !told_dasha] “Seoul,” says Dasha. She says it to her plate. “I've got a chair in Seoul.”\n[if told_almah] At the side of the stage, Almahirah gives you one nod.\n[if !told_almah] At the side of the stage, Almahirah's pinning her watch back on. She's had to find out again.\n\nRaymond Goh: “Speech!”\n\nSomebody puts the microphone in your hand.",
+      "text": "Raymond Goh: “While we've got this thing warm!” says Raymond Goh. “Some of you know we had an exciting Monday. Well, the young man who sorted it out, in his pyjamas, I'm told, is right here. And I'm *delighted* to say that he's our new head of Seoul! Two years! Stand up, stand up!”\n\nA spotlight wanders round the room, like something looking for an escaped prisoner. It finds you.\n\nKira has shut her eyes. She's the only one here who knows you haven't said yes.\n\n[if told_jannah] Jannah's clapping, and she means it, and she's wiping her face with her sleeve.\n[if !told_jannah] Jannah's clapping, because everybody round her is. Then it gets to her, and her hands slow down.\n[if told_xinyi] Xin Yi lifts her glass about an inch. *Breathe*, it says.\n[if !told_xinyi] Xin Yi has gone quite still. You watch her turn to Priya. You can read it from here. *Did you know?*\n[if dasha_here & told_dasha] “They didn't ask you first?” says Dasha, not at all quietly.\n[if dasha_here & !told_dasha] “Seoul,” says Dasha. She says it to her plate. “I've got a chair in Seoul.”\n[if told_suhaila] At the side of the stage, Suhaila gives you one nod.\n[if !told_suhaila] At the side of the stage, Suhaila's pinning her watch back on. She's had to find out again.\n\nRaymond Goh: “Speech!”\n\nSomebody puts the microphone in your hand.",
       "choices": [
         {
           "text": "“I haven't said yes. And there are people here who should have heard this from me.”",
@@ -2527,20 +2527,20 @@
               "jannah": 2,
               "dasha": 2,
               "xinyi": 2,
-              "almah": 2
+              "suhaila": 2
             },
             "trust": {
               "kira": 5,
               "jannah": 6,
               "dasha": 6,
               "xinyi": 6,
-              "almah": 7
+              "suhaila": 7
             },
             "tension": {
               "jannah": -4,
               "dasha": -4,
               "xinyi": -4,
-              "almah": -4
+              "suhaila": -4
             }
           },
           "set": [
@@ -2557,21 +2557,21 @@
               "jannah": -1,
               "dasha": -1,
               "xinyi": -2,
-              "almah": -1
+              "suhaila": -1
             },
             "trust": {
               "kira": -4,
               "jannah": -4,
               "dasha": -4,
               "xinyi": -5,
-              "almah": -4
+              "suhaila": -4
             },
             "tension": {
               "kira": 4,
               "jannah": 4,
               "dasha": 4,
               "xinyi": 5,
-              "almah": 4
+              "suhaila": 4
             }
           },
           "set": [
@@ -2588,21 +2588,21 @@
               "jannah": -2,
               "dasha": -2,
               "xinyi": -3,
-              "almah": -3
+              "suhaila": -3
             },
             "trust": {
               "kira": -9,
               "jannah": -7,
               "dasha": -7,
               "xinyi": -9,
-              "almah": -9
+              "suhaila": -9
             },
             "tension": {
               "kira": 8,
               "jannah": 7,
               "dasha": 7,
               "xinyi": 9,
-              "almah": 9
+              "suhaila": 9
             }
           },
           "set": [
@@ -2647,9 +2647,9 @@
           "next": "g_xinyi"
         },
         {
-          "text": "Almahirah. She's back on the ward. She's been back for five minutes.",
-          "who": "almah",
-          "next": "g_almah"
+          "text": "Suhaila. She's back on the ward. She's been back for five minutes.",
+          "who": "suhaila",
+          "next": "g_suhaila"
         },
         {
           "text": "Nobody. There are two hundred chairs to stack.",
@@ -2910,25 +2910,25 @@
         }
       ]
     },
-    "g_almah": {
+    "g_suhaila": {
       "label": "Chapter Five",
       "title": "Bed Four",
       "place": "Ward 7 · 9.40 pm",
       "bg": "hospital",
-      "text": "@stage almah:tired\n[if noshow] She sees you through the glass, and she finishes what she's doing first. It takes her twenty-five minutes. You suppose that you were owed that.\n[if kept_eight] There's a tub of rendang at the nurses' station, with a strip of tape on it that says THE PLUMBER.\n[if !noshow & !kept_eight] She's got a pen in her hair and a chart under each arm. “Visiting's over,” she says, and prints you a sticker.\n\n[if told_almah] Almahirah (soft): “You'd told me,” she says. “So I could stand there and just be pleased for you. It was nice. I'd like more of that.”\n[if !told_almah] Almahirah (hurt): “I'd just that minute finished telling them,” she says, “about people who say who they are.”\n\n[if bed_four] In bed four there's a small boy, wide awake. He'd like to know what happened to the database.\n[if !bed_four] In bed four there's a small boy, wide awake. His mother does nights at the airport, and she'll be in at six.\n\nAlmahirah (serious): “I asked you something in March,” she says. “What kind of man you are when nobody's watching. You never answered me. I did notice.”",
+      "text": "@stage suhaila:tired\n[if noshow] She sees you through the glass, and she finishes what she's doing first. It takes her twenty-five minutes. You suppose that you were owed that.\n[if kept_eight] There's a tub of rendang at the nurses' station, with a strip of tape on it that says THE PLUMBER.\n[if !noshow & !kept_eight] She's got a pen in her hair and a chart under each arm. “Visiting's over,” she says, and prints you a sticker.\n\n[if told_suhaila] Suhaila (soft): “You'd told me,” she says. “So I could stand there and just be pleased for you. It was nice. I'd like more of that.”\n[if !told_suhaila] Suhaila (hurt): “I'd just that minute finished telling them,” she says, “about people who say who they are.”\n\n[if bed_four] In bed four there's a small boy, wide awake. He'd like to know what happened to the database.\n[if !bed_four] In bed four there's a small boy, wide awake. His mother does nights at the airport, and she'll be in at six.\n\nSuhaila (serious): “I asked you something in March,” she says. “What kind of man you are when nobody's watching. You never answered me. I did notice.”",
       "choices": [
         {
           "text": "“I don't know yet. I could go and sit with him, though.”",
           "next": "l_night",
           "effects": {
             "affection": {
-              "almah": 7
+              "suhaila": 7
             },
             "trust": {
-              "almah": 10
+              "suhaila": 10
             },
             "tension": {
-              "almah": -5
+              "suhaila": -5
             }
           },
           "set": [
@@ -2941,29 +2941,29 @@
           "next": "l_night",
           "effects": {
             "affection": {
-              "almah": 4
+              "suhaila": 4
             },
             "trust": {
-              "almah": 8
+              "suhaila": 8
             },
             "tension": {
-              "almah": -1
+              "suhaila": -1
             }
           },
-          "reply": "Almahirah (soft): “Yes,” she says. “I count the beds. You count the doors.” It isn't unkind. She moves a chair so that you can sit down between the two."
+          "reply": "Suhaila (soft): “Yes,” she says. “I count the beds. You count the doors.” It isn't unkind. She moves a chair so that you can sit down between the two."
         },
         {
           "text": "“A better one than I used to be.”",
           "next": "l_night",
           "effects": {
             "trust": {
-              "almah": -3
+              "suhaila": -3
             },
             "tension": {
-              "almah": 3
+              "suhaila": 3
             }
           },
-          "reply": "Almahirah (neutral): “That's not a very high door,” says Almahirah. A buzzer goes, and she's gone with it."
+          "reply": "Suhaila (neutral): “That's not a very high door,” says Suhaila. A buzzer goes, and she's gone with it."
         }
       ]
     },
@@ -3053,11 +3053,11 @@
           ]
         },
         {
-          "text": "*Almahirah.*",
-          "who": "almah",
+          "text": "*Suhaila.*",
+          "who": "suhaila",
           "next": "l_calls",
           "set": [
-            "pick_almah"
+            "pick_suhaila"
           ]
         },
         {
@@ -3078,7 +3078,7 @@
       "title": "Still Up",
       "place": "Bedok · Friday, 1.10 am",
       "bg": "corridor_night",
-      "text": "You've told yourself that they'll all be asleep. None of them are.\n\n[if !pick_none] You ring the people whose names you didn't say, and tell them so. You'd always thought that this would be the cruel part. It turns out the cruel part was the year before it.\n[if pick_none] You ring all five, and tell each of them the same thing in different words. You'd always thought that this would be the cruel part. It turns out the cruel part was the year before it.\n\n[if !pick_kira & trust.kira >= 45] Kira [voice]: “Thank you for not doing this by email,” she says. And after a bit: “I shall need a new reason to be in the office on Saturdays.”\n[if !pick_kira & trust.kira < 45] Kira [voice]: “Noted,” she says. She stays on the line for a second longer than the word needs. “Goodnight.”\n[if !pick_jannah & trust.jannah >= 45] Jannah [voice]: “Oh,” she says, and there's no smile on it, and she leaves it like that. “I'm going to be a bit sad now. Okay? I'm just telling you.”\n[if !pick_jannah & trust.jannah < 45] Jannah [voice]: “No stress,” says Jannah. You've lost the right to argue with it.\n[if !pick_dasha & trust.dasha >= 45] Dasha [voice]: Behind her, somebody's calling a flight to Perth. “You told me before the plane, and not after,” she says. “You're improving.”\n[if !pick_dasha & trust.dasha < 45] Dasha doesn't pick up. You say it to the beep, all of it, and you don't tidy it.\n[if !pick_xinyi & trust.xinyi >= 45] Xin Yi [voice]: “Okay,” she says, when she can. “I'm going to hang up and be horrible about you for six weeks. After that it's Friday supper, and you'd better bloody come.”\n[if !pick_xinyi & trust.xinyi < 45] Xin Yi [voice]: “Yeah,” she says. “I did the maths ages ago.” You can hear her laptop closing.\n[if !pick_almah & trust.almah >= 45] Almahirah [voice]: “It's one in the morning, and you rang me,” she says. “You didn't text.” You can tell that she's walking, that somebody's buzzer has gone. “He'd have liked that.”\n[if !pick_almah & trust.almah < 45] Almahirah [voice]: “All right,” she says. “Thank you for telling me the night before.”\n\nThen it's quiet. It's not a comfortable feeling. It's like putting down two bags that you've carried so far your hands won't open.",
+      "text": "You've told yourself that they'll all be asleep. None of them are.\n\n[if !pick_none] You ring the people whose names you didn't say, and tell them so. You'd always thought that this would be the cruel part. It turns out the cruel part was the year before it.\n[if pick_none] You ring all five, and tell each of them the same thing in different words. You'd always thought that this would be the cruel part. It turns out the cruel part was the year before it.\n\n[if !pick_kira & trust.kira >= 45] Kira [voice]: “Thank you for not doing this by email,” she says. And after a bit: “I shall need a new reason to be in the office on Saturdays.”\n[if !pick_kira & trust.kira < 45] Kira [voice]: “Noted,” she says. She stays on the line for a second longer than the word needs. “Goodnight.”\n[if !pick_jannah & trust.jannah >= 45] Jannah [voice]: “Oh,” she says, and there's no smile on it, and she leaves it like that. “I'm going to be a bit sad now. Okay? I'm just telling you.”\n[if !pick_jannah & trust.jannah < 45] Jannah [voice]: “No stress,” says Jannah. You've lost the right to argue with it.\n[if !pick_dasha & trust.dasha >= 45] Dasha [voice]: Behind her, somebody's calling a flight to Perth. “You told me before the plane, and not after,” she says. “You're improving.”\n[if !pick_dasha & trust.dasha < 45] Dasha doesn't pick up. You say it to the beep, all of it, and you don't tidy it.\n[if !pick_xinyi & trust.xinyi >= 45] Xin Yi [voice]: “Okay,” she says, when she can. “I'm going to hang up and be horrible about you for six weeks. After that it's Friday supper, and you'd better bloody come.”\n[if !pick_xinyi & trust.xinyi < 45] Xin Yi [voice]: “Yeah,” she says. “I did the maths ages ago.” You can hear her laptop closing.\n[if !pick_suhaila & trust.suhaila >= 45] Suhaila [voice]: “It's one in the morning, and you rang me,” she says. “You didn't text.” You can tell that she's walking, that somebody's buzzer has gone. “He'd have liked that.”\n[if !pick_suhaila & trust.suhaila < 45] Suhaila [voice]: “All right,” she says. “Thank you for telling me the night before.”\n\nThen it's quiet. It's not a comfortable feeling. It's like putting down two bags that you've carried so far your hands won't open.",
       "next": [
         {
           "to": "f_kira",
@@ -3097,12 +3097,12 @@
           "if": "pick_xinyi"
         },
         {
-          "to": "f_almah",
-          "if": "pick_almah"
+          "to": "f_suhaila",
+          "if": "pick_suhaila"
         },
         {
           "to": "e_table",
-          "if": "told_jannah & told_dasha & told_xinyi & told_almah & owned_up"
+          "if": "told_jannah & told_dasha & told_xinyi & told_suhaila & owned_up"
         },
         {
           "to": "e_oneway",
@@ -3484,99 +3484,99 @@
         "hint": "Leave Xin Yi waiting a little too long."
       }
     },
-    "f_almah": {
+    "f_suhaila": {
       "label": "Chapter Six",
       "title": "Visiting Hours",
       "place": "Ward 7 · Friday, 6.50 am",
       "bg": "hospital",
-      "text": "@stage\nThe night shift ends at seven. You're there at ten to, with a sticker on your shirt and a flask of tea.\n\nThe mother with the work shoes comes past you at a run, and goes in, and you see her sit down on the edge of bed four.\n@stage almah:tired\n\nAlmahirah (tired): “You're early,” says Almahirah, with her bag on her shoulder. This time she doesn't add anything.\n\n[if sat_with] Almahirah (amused): “He woke up at three,” she says. “He wanted to know where the menu man was.”\n\nYou: “Ten years ago I was supposed to ask your father something. I can't, now. So I thought that I'd ask your mother something smaller. Can I come to dinner tomorrow, at eight? And can I come the day after?”\n\n[if seoul] You: “I'm going to Seoul. I decided that first. So it'd be on a screen, most nights. But they're an hour ahead. Your eight's my nine. I've set an alarm.”\n[if stay] You: “I'm not going to Seoul. I'd only have been leaving, and I've done that one.”\n\n[if noshow] Almahirah (hurt): “Wednesday was at eight,” she says.\n[if noshow] You: “Yes,” you say. “It was.” You don't put anything after it.\n\nShe takes the flask, and holds it, and doesn't open it.",
+      "text": "@stage\nThe night shift ends at seven. You're there at ten to, with a sticker on your shirt and a flask of tea.\n\nThe mother with the work shoes comes past you at a run, and goes in, and you see her sit down on the edge of bed four.\n@stage suhaila:tired\n\nSuhaila (tired): “You're early,” says Suhaila, with her bag on her shoulder. This time she doesn't add anything.\n\n[if sat_with] Suhaila (amused): “He woke up at three,” she says. “He wanted to know where the menu man was.”\n\nYou: “Ten years ago I was supposed to ask your father something. I can't, now. So I thought that I'd ask your mother something smaller. Can I come to dinner tomorrow, at eight? And can I come the day after?”\n\n[if seoul] You: “I'm going to Seoul. I decided that first. So it'd be on a screen, most nights. But they're an hour ahead. Your eight's my nine. I've set an alarm.”\n[if stay] You: “I'm not going to Seoul. I'd only have been leaving, and I've done that one.”\n\n[if noshow] Suhaila (hurt): “Wednesday was at eight,” she says.\n[if noshow] You: “Yes,” you say. “It was.” You don't put anything after it.\n\nShe takes the flask, and holds it, and doesn't open it.",
       "choices": [
         {
           "text": "“I'm not asking for the key back. I'm asking if I can knock.”",
-          "next": "f_almah_end",
+          "next": "f_suhaila_end",
           "effects": {
             "affection": {
-              "almah": 4
+              "suhaila": 4
             },
             "trust": {
-              "almah": 8
+              "suhaila": 8
             },
             "tension": {
-              "almah": -5
+              "suhaila": -5
             }
           },
-          "reply": "Almahirah looks up at the clock on the wall. It's one minute to seven."
+          "reply": "Suhaila looks up at the clock on the wall. It's one minute to seven."
         },
         {
           "text": "“I still love you. I'd like to be boring about it.”",
-          "next": "f_almah_end",
+          "next": "f_suhaila_end",
           "effects": {
             "affection": {
-              "almah": 7
+              "suhaila": 7
             },
             "trust": {
-              "almah": 5
+              "suhaila": 5
             },
             "tension": {
-              "almah": -3
+              "suhaila": -3
             }
           },
-          "reply": "Almahirah looks up at the clock on the wall. It's one minute to seven."
+          "reply": "Suhaila looks up at the clock on the wall. It's one minute to seven."
         },
         {
           "text": "“I've changed.”",
-          "next": "f_almah_end",
+          "next": "f_suhaila_end",
           "effects": {
             "affection": {
-              "almah": -2
+              "suhaila": -2
             },
             "trust": {
-              "almah": -6
+              "suhaila": -6
             },
             "tension": {
-              "almah": 5
+              "suhaila": 5
             }
           },
-          "reply": "Almahirah (neutral): “It's been ten years,” she says. “My mother's changed her curtains.”"
+          "reply": "Suhaila (neutral): “It's been ten years,” she says. “My mother's changed her curtains.”"
         }
       ]
     },
-    "f_almah_end": {
+    "f_suhaila_end": {
       "label": "Chapter Six",
       "title": "Visiting Hours",
       "bg": "hospital",
       "next": [
         {
-          "to": "e_almah_yes",
-          "if": "affection.almah >= 55 & trust.almah >= 56 & tension.almah <= 36 & kept_eight"
+          "to": "e_suhaila_yes",
+          "if": "affection.suhaila >= 55 & trust.suhaila >= 56 & tension.suhaila <= 36 & kept_eight"
         },
         {
-          "to": "e_almah_no"
+          "to": "e_suhaila_no"
         }
       ]
     },
-    "e_almah_yes": {
+    "e_suhaila_yes": {
       "label": "The End",
       "title": "And the Day After",
       "place": "Tampines · Saturday, 8 pm",
       "bg": "kitchen",
-      "text": "@stage almah.home:neutral\nAt eight, you knock.\n\n[if boring] You'd told her that you could do boring. It turns out there's a knack to it.\n\nHer mother says, “Ah, it's the plumber.” There's rice. On Sunday, at eight, you knock. On Monday there's a problem with the fish. On Tuesday nobody says very much. On Wednesday Almahirah opens the door with her mouth full, and goes back to the table without a word, and leaves it open behind her, and you stand there for a moment on the mat, and have to get something out of your eye.\n\n[if seoul] After that it's nine, by your clock. You prop the phone up against the rice cooker. They prop you up against the sauce bottles. Her mother likes to turn you round, so that you can see the television. Two hundred and six evenings in, the picture freezes, and you hear Almahirah say, “It's all right. He'll be back.”\n[if stay] You miss one, in February, with a fever. You ring at six to say so. By eight there are two women at your front door with a pot. “You weren't there,” says Almahirah, “so it had to be here.”\n\nOne evening, when you've stopped counting, her mother brings something in over her arm. It's blue. It's been washed and pressed, and let out a bit at the shoulders.\n\nMdm Rohani: “He'd want it to go to something,” she says.\n@stage almah.home:warm\n\n[if asked_father] There's something in the pocket. It's a receipt, for two cups of coffee, from 1987.\n\nSo you wear it. You sit down in the chair by the window, and you're frightened, just as he was, and you ask.\n\nAlmahirah (warm): “What time?” says Almahirah.",
+      "text": "@stage suhaila.home:neutral\nAt eight, you knock.\n\n[if boring] You'd told her that you could do boring. It turns out there's a knack to it.\n\nHer mother says, “Ah, it's the plumber.” There's rice. On Sunday, at eight, you knock. On Monday there's a problem with the fish. On Tuesday nobody says very much. On Wednesday Suhaila opens the door with her mouth full, and goes back to the table without a word, and leaves it open behind her, and you stand there for a moment on the mat, and have to get something out of your eye.\n\n[if seoul] After that it's nine, by your clock. You prop the phone up against the rice cooker. They prop you up against the sauce bottles. Her mother likes to turn you round, so that you can see the television. Two hundred and six evenings in, the picture freezes, and you hear Suhaila say, “It's all right. He'll be back.”\n[if stay] You miss one, in February, with a fever. You ring at six to say so. By eight there are two women at your front door with a pot. “You weren't there,” says Suhaila, “so it had to be here.”\n\nOne evening, when you've stopped counting, her mother brings something in over her arm. It's blue. It's been washed and pressed, and let out a bit at the shoulders.\n\nMdm Rohani: “He'd want it to go to something,” she says.\n@stage suhaila.home:warm\n\n[if asked_father] There's something in the pocket. It's a receipt, for two cups of coffee, from 1987.\n\nSo you wear it. You sit down in the chair by the window, and you're frightened, just as he was, and you ask.\n\nSuhaila (warm): “What time?” says Suhaila.",
       "ending": {
-        "cast": "almah",
+        "cast": "suhaila",
         "bg": "kitchen",
-        "hint": "Be on time for Almahirah. Then be on time again."
+        "hint": "Be on time for Suhaila. Then be on time again."
       }
     },
-    "e_almah_no": {
+    "e_suhaila_no": {
       "label": "The End",
       "title": "Good Shoes",
       "place": "Ward 7 · Friday, 7 am",
       "bg": "hospital",
-      "text": "@stage almah:soft\nAlmahirah (soft): “I wondered if I'd want to say yes,” she says. “I do want to. That's what worries me.”\n\nShe sits down on the plastic chairs, and you sit down next to her. Shift change goes by, all squeaking.\n\nAlmahirah (serious): “You come here, and you look at me as if I'm the place where you left something. And I'm fond of you. I'll always be fond of you. But I can't be where you go to get forgiven. I've got a whole ward of people.”\n\nIt's perfectly fair. You'd rather that it wasn't.\n\nAlmahirah (warm): “If you want to come and be useful,” she says, “be useful. We need somebody on Thursdays, for bed four. It's three in the morning. No one will thank you.”\n@stage\n\n[if seoul] You do the four Thursdays that you've got left. On the last one she's there, at the end of the corridor, and she lifts up one foot, and points at it. Good shoes. You laugh so loudly that you're asked to leave. In Seoul there's a children's hospital two stops from your flat. You ring them up in your first week.\n[if stay] You do Thursdays. You buy the shoes. Some weeks she's on, and you share the crackers, and she'll tell you about her mother's curtains. Mostly she isn't. The child wakes up, and asks who's here, and you say your name.",
+      "text": "@stage suhaila:soft\nSuhaila (soft): “I wondered if I'd want to say yes,” she says. “I do want to. That's what worries me.”\n\nShe sits down on the plastic chairs, and you sit down next to her. Shift change goes by, all squeaking.\n\nSuhaila (serious): “You come here, and you look at me as if I'm the place where you left something. And I'm fond of you. I'll always be fond of you. But I can't be where you go to get forgiven. I've got a whole ward of people.”\n\nIt's perfectly fair. You'd rather that it wasn't.\n\nSuhaila (warm): “If you want to come and be useful,” she says, “be useful. We need somebody on Thursdays, for bed four. It's three in the morning. No one will thank you.”\n@stage\n\n[if seoul] You do the four Thursdays that you've got left. On the last one she's there, at the end of the corridor, and she lifts up one foot, and points at it. Good shoes. You laugh so loudly that you're asked to leave. In Seoul there's a children's hospital two stops from your flat. You ring them up in your first week.\n[if stay] You do Thursdays. You buy the shoes. Some weeks she's on, and you share the crackers, and she'll tell you about her mother's curtains. Mostly she isn't. The child wakes up, and asks who's here, and you say your name.",
       "ending": {
-        "cast": "almah",
+        "cast": "suhaila",
         "bg": "hospital",
-        "hint": "Ask Almahirah to forgive you one more time."
+        "hint": "Ask Suhaila to forgive you one more time."
       }
     },
     "e_oneway": {
@@ -3620,7 +3620,7 @@
       "title": "Group Chat",
       "place": "Bedok · Friday, 1.04 am",
       "bg": "bedroom",
-      "text": "It lights up as you're getting your key out. You think, good, it's only one of them.\n\n*Xin Yi created the group “Failover (5)”.*\n*Xin Yi added you.*\n\nXin Yi [text]: ok he's in\nXin Yi [text]: hi. you're not in trouble. we compared notes\nKira [text]: It took eleven minutes. I've read better-hidden incident reports.\nDasha [text]: Hello from gate C\nAlmahirah [text]: I'm on shift, but I'm reading.\nJannah [text]: Hi everyone! We met at the planets :)\n\nYou start to type. You've got a whole paragraph. It's a really good paragraph.\n\nKira [text]: Please don't send us a paragraph.\n\n*Jannah is typing.* It goes on for four minutes. Nobody else sends anything. They wait for her. You notice that, how easy it is, how all four of them simply wait.\n\nJannah [text]: I'm a bit angry, actually\nXin Yi [text]: that's the best thing i've ever read\nAlmahirah [text]: Well done.\nDasha [text]: I also voted for angry\n\nAlmahirah [text]: We're not here to choose for you. Nobody wants to win this. We just didn't like finding out that there was a system, and that we were it.\n\n*You have been removed from the group.*\n\nYou stand in the corridor for a while with the key in your hand. At noon you'll give Seoul an answer. It hardly seems to matter which. You'd have to take yourself along.\n@bg hawker\n\nThey kept the chat, by the way. You know that because you saw them in December, round your own usual table: four of them, and a fifth on a phone that was propped up against the chilli. Somebody was telling a story. All of them were crying with laughter.\n\nYou went home the long way round.",
+      "text": "It lights up as you're getting your key out. You think, good, it's only one of them.\n\n*Xin Yi created the group “Failover (5)”.*\n*Xin Yi added you.*\n\nXin Yi [text]: ok he's in\nXin Yi [text]: hi. you're not in trouble. we compared notes\nKira [text]: It took eleven minutes. I've read better-hidden incident reports.\nDasha [text]: Hello from gate C\nSuhaila [text]: I'm on shift, but I'm reading.\nJannah [text]: Hi everyone! We met at the planets :)\n\nYou start to type. You've got a whole paragraph. It's a really good paragraph.\n\nKira [text]: Please don't send us a paragraph.\n\n*Jannah is typing.* It goes on for four minutes. Nobody else sends anything. They wait for her. You notice that, how easy it is, how all four of them simply wait.\n\nJannah [text]: I'm a bit angry, actually\nXin Yi [text]: that's the best thing i've ever read\nSuhaila [text]: Well done.\nDasha [text]: I also voted for angry\n\nSuhaila [text]: We're not here to choose for you. Nobody wants to win this. We just didn't like finding out that there was a system, and that we were it.\n\n*You have been removed from the group.*\n\nYou stand in the corridor for a while with the key in your hand. At noon you'll give Seoul an answer. It hardly seems to matter which. You'd have to take yourself along.\n@bg hawker\n\nThey kept the chat, by the way. You know that because you saw them in December, round your own usual table: four of them, and a fifth on a phone that was propped up against the chilli. Somebody was telling a story. All of them were crying with laughter.\n\nYou went home the long way round.",
       "ending": {
         "cast": "phone",
         "bg": "corridor_night",
@@ -3632,7 +3632,7 @@
       "title": "The Long Table",
       "place": "Bedok hawker centre · the next Friday",
       "bg": "hawker",
-      "text": "You ask them one at a time. Each of them knows who else is coming, and why, and what you said to the others. There isn't anything left to find out. It's an extraordinarily light feeling, like the first morning after a fever.\n\nYou'd expected maybe two. You've put three tables together, just in case.\n@stage xinyi:amused\n\nXin Yi gets there first, with Wei Jie and Priya and Hafiz and the toddler, and takes one look at it.\n\nXin Yi (amused): “It's a wedding,” she says. “Who died?”\n@stage kira:amused jannah:laugh\n\nKira comes in a cardigan. No one's seen her in a cardigan before. Inside ten minutes she has corrected the menu, in red, and the uncle's asked her if she wants a job. Jannah says that she's a bit tired, actually, and four people put their chopsticks down and wait to hear about it, and she doesn't know where to look.\n@stage dasha:warm almah.home:amused\n\nDasha's on Hafiz's phone, against the chilli, from a staircase in Almaty. She wants to be shown the satay. Not the people. The satay. And at eight o'clock exactly, not a minute either side, Almahirah walks in with her mother, and a pot.\n\nThere's one stick left. Everybody looks at it. Xin Yi picks it up, and thinks about it, and eats it herself, and gets a round of applause.\n@stage\n\nYou're not in the middle. You're down at one end, by the bin, passing things. Nobody here's a spare. It's just a table, with people at it.\n\n[if seoul] On Sunday you'll fly to Seoul. They're arguing about who gets to keep the cactus.\n[if stay] You're not going anywhere. Somebody's asked you to pass the rice.\n\nThe rain comes in sideways, from both ends of the hawker centre at once, and the whole table, without a word, picks up its plates and leans.",
+      "text": "You ask them one at a time. Each of them knows who else is coming, and why, and what you said to the others. There isn't anything left to find out. It's an extraordinarily light feeling, like the first morning after a fever.\n\nYou'd expected maybe two. You've put three tables together, just in case.\n@stage xinyi:amused\n\nXin Yi gets there first, with Wei Jie and Priya and Hafiz and the toddler, and takes one look at it.\n\nXin Yi (amused): “It's a wedding,” she says. “Who died?”\n@stage kira:amused jannah:laugh\n\nKira comes in a cardigan. No one's seen her in a cardigan before. Inside ten minutes she has corrected the menu, in red, and the uncle's asked her if she wants a job. Jannah says that she's a bit tired, actually, and four people put their chopsticks down and wait to hear about it, and she doesn't know where to look.\n@stage dasha:warm suhaila.home:amused\n\nDasha's on Hafiz's phone, against the chilli, from a staircase in Almaty. She wants to be shown the satay. Not the people. The satay. And at eight o'clock exactly, not a minute either side, Suhaila walks in with her mother, and a pot.\n\nThere's one stick left. Everybody looks at it. Xin Yi picks it up, and thinks about it, and eats it herself, and gets a round of applause.\n@stage\n\nYou're not in the middle. You're down at one end, by the bin, passing things. Nobody here's a spare. It's just a table, with people at it.\n\n[if seoul] On Sunday you'll fly to Seoul. They're arguing about who gets to keep the cactus.\n[if stay] You're not going anywhere. Somebody's asked you to pass the rice.\n\nThe rain comes in sideways, from both ends of the hawker centre at once, and the whole table, without a word, picks up its plates and leans.",
       "ending": {
         "cast": "table",
         "bg": "hawker",

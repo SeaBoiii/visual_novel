@@ -8,7 +8,7 @@ import { h } from "../dom.js";
 import { field, text, area, button, condition, sceneInput, flags, effects } from "./fields.js";
 
 export const METER_NAMES = { affection: "Closeness", trust: "Trust", tension: "Strain" };
-const OUTFITS = { kira: ["formal"], xinyi: ["formal"], dasha: ["formal"], jannah: ["formal"], almah: ["white", "home"] };
+const OUTFITS = { kira: ["formal"], xinyi: ["formal"], dasha: ["formal"], jannah: ["formal"], suhaila: ["white", "home"] };
 
 /** Set or clear a property, so that empty ones don't pile up in the file. */
 export function put(target, key, value) {
@@ -291,7 +291,7 @@ const HELP = () => h("dl.help",
     ["You: “All right.”", "The reader speaks."],
     ["Dasha [text]: Fog again", "A message on the phone. [voice] is a voice note."],
     ["*or*", "Italics."],
-    ["@stage kira:amused almah.home:soft", "Who's there, and in what. @stage on its own clears it."],
+    ["@stage kira:amused suhaila.home:soft", "Who's there, and in what. @stage on its own clears it."],
     ["@bg kopitiam", "Move somewhere else, mid-scene."],
     ["[if told_kira] …", "Shown only if that was remembered."],
     ["!told_kira   a & b   (a | b) & c", "Not, and, or."],

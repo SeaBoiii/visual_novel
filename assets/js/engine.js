@@ -185,7 +185,7 @@ export function parseScript(text, story) {
   return beats;
 }
 
-/** "kira jannah:hurt almah.white:soft" → [{ id, expression, outfit }] */
+/** "kira jannah:hurt suhaila.white:soft" → [{ id, expression, outfit }] */
 export function parseStage(source) {
   return source.split(/\s+/).filter(Boolean).map((part) => {
     const [actor, expression = "neutral"] = part.split(":");

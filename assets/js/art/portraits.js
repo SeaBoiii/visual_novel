@@ -228,7 +228,7 @@ const CAST = {
     outfits: { formal: { main: "#2f4a68", shade: "#203650", apron: "#2f4a68", pocket: "#2f4a68", star: "#f0c25d", edge: "#5a7898", scarf: "#d9a441", scarfDark: "#ac7626", scarfLight: "#f1cd7c" } },
   },
 
-  almah: {
+  suhaila: {
     skin: SKIN.honey, iris: "#3a231c", brow: "#2f1a1c", browW: 4.4, eyes: { w: 42, h: 13.4 }, browShadow: 0.9,
     back: (o) => `<path d="M12-134C-62-136-102-84-98-16C-96 44-108 100-118 146L142 150C128 102 118 50 114-12C110-90 74-132 12-134Z" fill="${o.scarfDark}"/>`,
     front: (o) => `<path fill-rule="evenodd" d="M12-138C-64-140-102-86-98-14C-96 40-104 82-108 122C-110 160-92 190-54 214C-16 238 14 268 30 316C54 264 96 236 124 196C142 168 138 140 130 112C120 76 116 38 112-12C108-92 74-136 12-138ZM8-92C46-94 73-68 76-26C80 24 66 74 22 106C6 117-12 116-26 104C-54 82-66 50-65 12C-67-46-42-90 8-92Z" fill="${o.scarf}"/>
@@ -244,8 +244,8 @@ const CAST = {
       ${o.pens ? `<path d="M112 288V304M122 286V304" stroke="#e8e3d8" stroke-width="5" stroke-linecap="round"/><path d="M122 286V291" stroke="#c9453a" stroke-width="5" stroke-linecap="round"/>` : ""}`,
     outfit: { main: "#2e6f73", shade: "#1f5257", edge: "#5fa09f", scarf: "#efe9e4", scarfDark: "#c5bbc0", scarfLight: "#ffffff", watch: true, pens: true },
     outfits: {
-      white: { main: "#ece6e2", shade: "#c9c0c6", edge: "#ffffff", scarf: "#fbf8f4", scarfDark: "#cfc6cc", scarfLight: "#ffffff" },
-      home: { main: "#6a5796", shade: "#4d3e74", edge: "#9685bf", scarf: "#d8cdea", scarfDark: "#a696c4", scarfLight: "#f3ecfb" },
+      white: { main: "#ece6e2", shade: "#c9c0c6", edge: "#ffffff", scarf: "#fbf8f4", scarfDark: "#cfc6cc", scarfLight: "#ffffff", watch: false, pens: false },
+      home: { main: "#6a5796", shade: "#4d3e74", edge: "#9685bf", scarf: "#d8cdea", scarfDark: "#a696c4", scarfLight: "#f3ecfb", watch: false, pens: false },
     },
   },
 };

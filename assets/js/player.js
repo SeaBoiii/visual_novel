@@ -95,8 +95,8 @@ class Player {
     this.#screen("title");
     this.#inks("terraces");
     const names = this.story.characters.map((c) => c.id);
-    const line = ["dasha", "kira", "xinyi", "almah", "jannah"].filter((id) => names.includes(id));
-    const looks = { dasha: "amused", kira: "neutral", xinyi: "warm", almah: "soft", jannah: "laugh" };
+    const line = ["dasha", "kira", "xinyi", "suhaila", "jannah"].filter((id) => names.includes(id));
+    const looks = { dasha: "amused", kira: "neutral", xinyi: "warm", suhaila: "soft", jannah: "laugh" };
     this.stage.show({ bg: "terraces", stage: line.map((id) => ({ id, expression: looks[id], outfit: "" })) });
     $("#title-tag").textContent = this.story.tagline || "";
 
