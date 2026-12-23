@@ -1,3 +1,7 @@
+# python3 tools/art/faces.py grid kira sheet.png grid.png
+#
+# Makes the picture to attach when asking for expressions: her head, six times.
+#
 # python3 tools/art/faces.py kira g sheet.png faces-1.png faces-2.png faces-3.png out-folder [formal=formal.png ...]
 #
 # Turns the paintings of one woman into the files the game loads:
@@ -17,7 +21,14 @@ import numpy as np
 HEAD = {"kira": (259, 44), "jannah": (224, 104), "dasha": (304, 74), "xinyi": (244, 74), "suhaila": (259, 64)}
 NAMES = ["neutral", "warm", "laugh", "amused", "guarded", "hurt", "tired", "serious", "surprised", "away", "soft", "blink"]
 SHEETS = [NAMES[:6], NAMES[6:], ["neutral", "guarded", "serious", "away", "soft", "amused"]]
+JAW = {"kira": 24, "dasha": 22}
 CUT = Path(__file__).with_name("cut.py")
+
+if sys.argv[1] == "grid":
+    _, _, who, sheet_path, out = sys.argv
+    x0, y0 = HEAD[who]
+    cv2.imwrite(out, np.tile(cv2.imread(sheet_path)[y0:y0 + 512, x0:x0 + 512], (2, 3, 1)))
+    sys.exit()
 
 who, key, sheet_path, *grid_paths, folder = [arg for arg in sys.argv[1:] if "=" not in arg]
 outfits = [arg for arg in sys.argv[1:] if "=" in arg]
@@ -70,6 +81,9 @@ skin_part = 1 + np.argmax(stats[1:, 4])
 bare = np.zeros((512, 512), np.uint8)
 cv2.fillConvexPoly(bare, cv2.convexHull(np.argwhere(labels == skin_part)[:, ::-1].astype(np.int32)), 1)
 bare = cv2.dilate(bare, np.ones((9, 9)))
+# A bare neck leaves room for the jaw to drop. A hijab doesn't, and changes colour with the outfit.
+if who in JAW:
+    bare = cv2.dilate(bare, np.ones((JAW[who], 1)), anchor=(0, JAW[who] - 1))
 
 # What changes from face to face, as one smooth shape.
 change = np.max([np.abs(blur(face, 2.5) - blur(np.median(faces, axis=0).astype(np.float32), 2.5)).max(2) for face in faces], axis=0)

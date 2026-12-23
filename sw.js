@@ -1,7 +1,7 @@
 // Lets the story open without a connection. Always tries the network first, so
 // a new version is never hidden behind an old copy.
 
-const CACHE = "crosswinds-2";
+const CACHE = "crosswinds-3";
 const FILES = [
   "./",
   "manifest.webmanifest",
@@ -28,7 +28,7 @@ const FILES = [
 
 // The paintings are fetched once the story is running, so they never hold it up.
 const PLACES = [
-  "terraces", "terraces_clear", "pass", "pass_clear", "guesthouse", "bedroom", "bedroom_dawn", "office", "office_alert",
+  "terraces", "terraces_clear", "pass", "pass_clear", "guesthouse", "bedroom", "bedroom_dawn", "office", "office_dawn", "office_alert",
   "preschool", "preschool_evening", "hawker", "kitchen", "kitchen_day", "hospital", "haram", "corridor", "corridor_night",
   "gala", "airport", "airport_dawn", "waterfront", "waterfront_dawn", "busstop", "seoul", "almaty",
 ];

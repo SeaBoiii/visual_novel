@@ -122,7 +122,15 @@ export class Stage {
         : [actor.node, [next], old];
       parent.append(...fresh);
       const settle = () => gone.forEach((node) => node.remove());
-      if (!gone.length || instant || !this.lively) settle();
+      const painting = fresh[0].querySelector("img");
+      if (painting && !painting.complete) {
+        // On a slow connection, wait for all of her, or a face would hang in the air.
+        next.classList.add("is-coming");
+        painting.decode().catch(() => {}).then(() => {
+          next.classList.remove("is-coming");
+          settle();
+        });
+      } else if (!gone.length || instant || !this.lively) settle();
       else fresh[0].animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: "linear" }).finished.then(settle, settle);
       Object.assign(actor, { expression, outfit });
     });

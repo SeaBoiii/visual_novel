@@ -1456,7 +1456,7 @@
       "title": "Pick One",
       "place": "One-north · Monday, 3.05 am",
       "bg": "office_alert",
-      "text": "@stage kira:serious\nThe board on the office wall is red from one end to the other. Kira's in front of it in a raincoat and slippers.\n\n[if said_why] Kira (serious): “Is your friend all right?” It's the first thing she says, ahead of the outage.\n[if took_call & !said_why] Kira (guarded): “That was twenty-six minutes,” she says. She doesn't ask. It would have been easier if she'd asked.\n[if missed_call] Kira (neutral): “You were quick,” she says. You say there was no traffic. There wasn't anything else, either. You looked at your phone the whole way here.\n\nKira (tired): “I've got four engineers on the line. They've each explained to me why it's complicated.”\n\nIt is complicated. East has the hospitals and the taxis. West has twice the customers. Whichever one you choose, you'll spend the week ringing the others to say sorry.",
+      "text": "@stage kira:serious\nThe board on the office wall is red from one end to the other. Kira's in front of it in yesterday's suit and a pair of slippers.\n\n[if said_why] Kira (serious): “Is your friend all right?” It's the first thing she says, ahead of the outage.\n[if took_call & !said_why] Kira (guarded): “That was twenty-six minutes,” she says. She doesn't ask. It would have been easier if she'd asked.\n[if missed_call] Kira (neutral): “You were quick,” she says. You say there was no traffic. There wasn't anything else, either. You looked at your phone the whole way here.\n\nKira (tired): “I've got four engineers on the line. They've each explained to me why it's complicated.”\n\nIt is complicated. East has the hospitals and the taxis. West has twice the customers. Whichever one you choose, you'll spend the week ringing the others to say sorry.",
       "choices": [
         {
           "text": "“East. Shut West down. I'll ring every one of them myself.”",
@@ -1491,7 +1491,7 @@
               "kira": 4
             }
           },
-          "reply": "There isn't. You look for it for eleven minutes. Then an arm comes past you, in a raincoat sleeve, and shuts down West.\nKira (tired): “You can't keep both,” she says, quite gently. “You wrote the paper.”"
+          "reply": "There isn't. You look for it for eleven minutes. Then an arm comes past you, in a navy sleeve, and shuts down West.\nKira (tired): “You can't keep both,” she says, quite gently. “You wrote the paper.”"
         },
         {
           "text": "“You're the VP. You choose.”",
@@ -1512,7 +1512,7 @@
       "label": "Chapter Three",
       "title": "Root Cause",
       "place": "One-north · Monday, 5.50 am",
-      "bg": "office",
+      "bg": "office_dawn",
       "text": "@stage kira:tired\nThe board goes green one square at a time, like a street waking up. Kira gets two Milos out of the machine, and gives you the one that's come out properly.\n\nThe cause turns out to be you. There used to be a third machine. It didn't do anything. It sat between the other two, and if they ever disagreed, its whole job was to say out loud which one was right. Three years ago you cut it to save eleven hundred dollars a month.\n\nThere's a box at the bottom of the report. *Name of person responsible.* The board want it by eight.\n\nKira has already got the lid off the red pen.",
       "choices": [
         {
@@ -1814,7 +1814,7 @@
       "title": "A Very Good Pigeon",
       "place": "Tampines · after pickup",
       "bg": "preschool_evening",
-      "text": "@stage jannah:tired\nShe's counting cards. A hundred and four. She has got paint on her sleeve and a biro behind her ear, and when you ask how she is, she says “Good!” before you've got to the end of it.\n\nYou sit down on a small chair, and don't say anything, and carry on not saying it.\n\nJannah (guarded): “You're doing a thing,” she says.\n\nYou: “I'm waiting for the other answer.”\n\nShe squares up the cards. She does it again.\n\nJannah (hurt): “The call I took,” she says. “When Irfan fell. It was you.”\n\nYou go back through three weeks, and you find it. You'd rung her from work, in the middle of the morning, because a pigeon had got in and sat down in the chief executive's chair. You did the voice. You'd kept her on for four minutes.\n\nJannah (soft): “It was a very good pigeon,” she says. “I didn't tell you, because you'd be so sorry. And then I'd have to look after that as well.”",
+      "text": "@stage jannah:tired\nShe's counting cards. A hundred and four. She has got paint on her sleeve and a biro stuck in her scarf, and when you ask how she is, she says “Good!” before you've got to the end of it.\n\nYou sit down on a small chair, and don't say anything, and carry on not saying it.\n\nJannah (guarded): “You're doing a thing,” she says.\n\nYou: “I'm waiting for the other answer.”\n\nShe squares up the cards. She does it again.\n\nJannah (hurt): “The call I took,” she says. “When Irfan fell. It was you.”\n\nYou go back through three weeks, and you find it. You'd rung her from work, in the middle of the morning, because a pigeon had got in and sat down in the chief executive's chair. You did the voice. You'd kept her on for four minutes.\n\nJannah (soft): “It was a very good pigeon,” she says. “I didn't tell you, because you'd be so sorry. And then I'd have to look after that as well.”",
       "choices": [
         {
           "text": "Don't say anything. Get up, and wash the paint pots.",
@@ -2332,7 +2332,7 @@
       "title": "Arrivals",
       "place": "Changi, Terminal 3 · Thursday, 4.12 pm",
       "bg": "airport",
-      "text": "You've made a sign. You did it at work, on the good card, with a ruler. The driver on your left has got MR TANAKA. The one on your right has got a tour group from Perth.\n\nYours says NO SOFTWARE RELEASE TODAY.\n@stage dasha:tired\n\nDasha comes out behind a school orchestra, with the rucksack on her front and her hair full of bus. She sees the sign. She stops dead, and a trombone goes into the back of her.\n\n[if kl_truth] Dasha (laugh): She laughs until she has to hold on to the barrier. “Finally,” she says, “good subtitles.”\n[if !kl_truth] Dasha (soft): She reads it for much longer than it takes to read. “I know there wasn't,” she says. “In June. You publish your release notes. I looked.” She folds the sign in half and puts it in her coat. “But thank you for the paper version.”",
+      "text": "You've made a sign. You did it at work, on the good card, with a ruler. The driver on your left has got MR TANAKA. The one on your right has got a tour group from Perth.\n\nYours says NO SOFTWARE RELEASE TODAY.\n@stage dasha:tired\n\nDasha comes out behind a school orchestra, with her rucksack on and her hair full of bus. She sees the sign. She stops dead, and a trombone goes into the back of her.\n\n[if kl_truth] Dasha (laugh): She laughs until she has to hold on to the barrier. “Finally,” she says, “good subtitles.”\n[if !kl_truth] Dasha (soft): She reads it for much longer than it takes to read. “I know there wasn't,” she says. “In June. You publish your release notes. I looked.” She folds the sign in half and puts it in her coat. “But thank you for the paper version.”",
       "choices": [
         {
           "text": "“I've got to be at a dinner in three hours. Come with me.”",
@@ -2915,7 +2915,7 @@
       "title": "Bed Four",
       "place": "Ward 7 · 9.40 pm",
       "bg": "hospital",
-      "text": "@stage suhaila:tired\n[if noshow] She sees you through the glass, and she finishes what she's doing first. It takes her twenty-five minutes. You suppose that you were owed that.\n[if kept_eight] There's a tub of rendang at the nurses' station, with a strip of tape on it that says THE PLUMBER.\n[if !noshow & !kept_eight] She's got a pen in her hair and a chart under each arm. “Visiting's over,” she says, and prints you a sticker.\n\n[if told_suhaila] Suhaila (soft): “You'd told me,” she says. “So I could stand there and just be pleased for you. It was nice. I'd like more of that.”\n[if !told_suhaila] Suhaila (hurt): “I'd just that minute finished telling them,” she says, “about people who say who they are.”\n\n[if bed_four] In bed four there's a small boy, wide awake. He'd like to know what happened to the database.\n[if !bed_four] In bed four there's a small boy, wide awake. His mother does nights at the airport, and she'll be in at six.\n\nSuhaila (serious): “I asked you something in March,” she says. “What kind of man you are when nobody's watching. You never answered me. I did notice.”",
+      "text": "@stage suhaila:tired\n[if noshow] She sees you through the glass, and she finishes what she's doing first. It takes her twenty-five minutes. You suppose that you were owed that.\n[if kept_eight] There's a tub of rendang at the nurses' station, with a strip of tape on it that says THE PLUMBER.\n[if !noshow & !kept_eight] She's got a chart under each arm, and a child's plaster stuck to her watch. “Visiting's over,” she says, and prints you a sticker.\n\n[if told_suhaila] Suhaila (soft): “You'd told me,” she says. “So I could stand there and just be pleased for you. It was nice. I'd like more of that.”\n[if !told_suhaila] Suhaila (hurt): “I'd just that minute finished telling them,” she says, “about people who say who they are.”\n\n[if bed_four] In bed four there's a small boy, wide awake. He'd like to know what happened to the database.\n[if !bed_four] In bed four there's a small boy, wide awake. His mother does nights at the airport, and she'll be in at six.\n\nSuhaila (serious): “I asked you something in March,” she says. “What kind of man you are when nobody's watching. You never answered me. I did notice.”",
       "choices": [
         {
           "text": "“I don't know yet. I could go and sit with him, though.”",
@@ -3117,7 +3117,7 @@
       "label": "Chapter Six",
       "title": "Two Letters",
       "place": "One-north · Friday, 7.40 am",
-      "bg": "office",
+      "bg": "office_dawn",
       "text": "@stage kira:tired\nShe hasn't been home. The long table's covered in paper, and there's a red pen behind her ear, and she has got her shoes on, which is how you know that she's nervous.\n\n[if signed_both] Someone's pinned Monday's report up by the lifts. There's one name in the box, and another going up the side of the page like a plant.\n[if signed] Monday's report is on top of the pile. She's written something next to your name, very small, in red. It's a tick.\n\nYou've brought two cups of noodles. You put one down in front of her, and take off the lid. It's hot.\n\n[if asked_kira] Kira (surprised): She looks at the steam. “You were listening,” she says.\n\n[if seoul] You: “At noon I'm saying yes to Seoul. I decided that first, and it's got nothing to do with you. At noon I stop being your staff.” You put the letter on the table. “So at a minute past twelve I'd like to ask you to lunch. And you can say no, and nobody'll need a form.”\n[if stay] You: “I'm turning down Seoul. I decided that first, and it's got nothing to do with you.” You put the letter on the table. “I've also asked Martin if he'll have me in Platform. From Monday you can't sign my leave.”\n[if stay] Kira (surprised): “You'd report to *Martin*?”\n[if stay] You: “Yes.”\n[if stay] Kira (serious): “Nobody should have to report to Martin.”\n[if stay] You: “That's how much I mean it.”\n\nShe pulls the letter towards her. She takes the lid off the pen, from habit, and reads.",
       "choices": [
         {
@@ -3170,7 +3170,7 @@
     "f_kira_end": {
       "label": "Chapter Six",
       "title": "Two Letters",
-      "bg": "office",
+      "bg": "office_dawn",
       "next": [
         {
           "to": "e_kira_yes",
@@ -3185,11 +3185,11 @@
       "label": "The End",
       "title": "Who's We",
       "place": "One-north · Friday, 7.52 am",
-      "bg": "office",
+      "bg": "office_dawn",
       "text": "@stage kira:serious\nKira (serious): “There's a mistake,” she says. “In the last line. You've put ‘we’.”\n\nYou look. You have.\n\nKira (guarded): “Who's we?”\n\nYou: “I was hoping you'd tell me.”\n\nIt's extremely quiet. The air-con hasn't come on yet. Kira looks at the word for a long time, with the red pen over it, and you know what she does to words that haven't earned their place.\n\nKira (soft): She puts the lid back on.\n\nKira (amused): “Eat your noodles,” she says. Her eyes are very bright. “They're hot.”\n@stage kira:laugh\n\n[if seoul] In January she comes to Seoul in a coat like a duvet and walks round your flat, touching things. She says that it's too tidy. By Sunday it isn't. You're four and a half thousand kilometres apart for most of two years, and there isn't a form for it, so she makes one, and you fill it in together every Friday, and under *Any other business* she always puts the same thing.\n[if stay] Martin turns out to be perfectly all right. Nobody has told Kira. On Saturdays she works until one, and then somebody comes up in the lift with lunch, and turns off her screen, and tells her no.\n\nPeople do talk about it at lunch, for about a week. Then something else falls over.",
       "ending": {
         "cast": "kira",
-        "bg": "office",
+        "bg": "office_dawn",
         "hint": "Show Kira that you can tell her no."
       }
     },
@@ -3197,11 +3197,11 @@
       "label": "The End",
       "title": "Paid in Full",
       "place": "One-north · Friday, 7.52 am",
-      "bg": "office",
+      "bg": "office_dawn",
       "text": "@stage kira:soft\nShe reads down to the end. She doesn't mark anything, and that's worse.\n\nKira (soft): “It's good,” she says. “I believe it. I'm just not sure I'd believe it on a Tuesday.”\n\nShe gets out her notebook, and takes something from the back of it, a sheet of paper gone soft along the folds. It's a timeline. It's from the night of the leak. You'd forgotten how bad your handwriting was at four in the morning.\n\nKira (tired): “I've been carrying this about for a year and a half,” she says. “I thought that it was a debt. I think I only liked having it.” She slides it over to you. “There. Now neither of us owes anybody.”\n\nYou eat the noodles. They're hot. It's a good breakfast, really. You're both very polite about it.\n@stage\n\n[if seoul] She signs your release at noon, in red. In Seoul you find that she's put a note in with the handover, on the last slide, where only you'd look. *Eat something.*\n[if stay] Martin turns out to be perfectly all right. Now and then you share a lift with her. In March she tells you that she's taken a whole weekend off, and you're the first person she's told, and it's a real thing to be given, even though it isn't the one you'd asked for.",
       "ending": {
         "cast": "kira",
-        "bg": "office",
+        "bg": "office_dawn",
         "hint": "Go to Kira before she's sure of you."
       }
     },
@@ -3632,7 +3632,7 @@
       "title": "The Long Table",
       "place": "Bedok hawker centre · the next Friday",
       "bg": "hawker",
-      "text": "You ask them one at a time. Each of them knows who else is coming, and why, and what you said to the others. There isn't anything left to find out. It's an extraordinarily light feeling, like the first morning after a fever.\n\nYou'd expected maybe two. You've put three tables together, just in case.\n@stage xinyi:amused\n\nXin Yi gets there first, with Wei Jie and Priya and Hafiz and the toddler, and takes one look at it.\n\nXin Yi (amused): “It's a wedding,” she says. “Who died?”\n@stage kira:amused jannah:laugh\n\nKira comes in a cardigan. No one's seen her in a cardigan before. Inside ten minutes she has corrected the menu, in red, and the uncle's asked her if she wants a job. Jannah says that she's a bit tired, actually, and four people put their chopsticks down and wait to hear about it, and she doesn't know where to look.\n@stage dasha:warm suhaila.home:amused\n\nDasha's on Hafiz's phone, against the chilli, from a staircase in Almaty. She wants to be shown the satay. Not the people. The satay. And at eight o'clock exactly, not a minute either side, Suhaila walks in with her mother, and a pot.\n\nThere's one stick left. Everybody looks at it. Xin Yi picks it up, and thinks about it, and eats it herself, and gets a round of applause.\n@stage\n\nYou're not in the middle. You're down at one end, by the bin, passing things. Nobody here's a spare. It's just a table, with people at it.\n\n[if seoul] On Sunday you'll fly to Seoul. They're arguing about who gets to keep the cactus.\n[if stay] You're not going anywhere. Somebody's asked you to pass the rice.\n\nThe rain comes in sideways, from both ends of the hawker centre at once, and the whole table, without a word, picks up its plates and leans.",
+      "text": "You ask them one at a time. Each of them knows who else is coming, and why, and what you said to the others. There isn't anything left to find out. It's an extraordinarily light feeling, like the first morning after a fever.\n\nYou'd expected maybe two. You've put three tables together, just in case.\n@stage xinyi:amused\n\nXin Yi gets there first, with Wei Jie and Priya and Hafiz and the toddler, and takes one look at it.\n\nXin Yi (amused): “It's a wedding,” she says. “Who died?”\n@stage kira:amused jannah:laugh\n\nKira comes without her laptop. No one's seen her without it before. Inside ten minutes she has corrected the menu, in red, and the uncle's asked her if she wants a job. Jannah says that she's a bit tired, actually, and four people put their chopsticks down and wait to hear about it, and she doesn't know where to look.\n@stage dasha:warm suhaila.home:amused\n\nDasha's on Hafiz's phone, against the chilli, from a staircase in Almaty. She wants to be shown the satay. Not the people. The satay. And at eight o'clock exactly, not a minute either side, Suhaila walks in with her mother, and a pot.\n\nThere's one stick left. Everybody looks at it. Xin Yi picks it up, and thinks about it, and eats it herself, and gets a round of applause.\n@stage\n\nYou're not in the middle. You're down at one end, by the bin, passing things. Nobody here's a spare. It's just a table, with people at it.\n\n[if seoul] On Sunday you'll fly to Seoul. They're arguing about who gets to keep the cactus.\n[if stay] You're not going anywhere. Somebody's asked you to pass the rice.\n\nThe rain comes in sideways, from both ends of the hawker centre at once, and the whole table, without a word, picks up its plates and leans.",
       "ending": {
         "cast": "table",
         "bg": "hawker",

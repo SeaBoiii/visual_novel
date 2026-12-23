@@ -8,9 +8,9 @@
 // where it sits in the 1024 x 1280 painting (left, top, width, height).
 
 const CAST = {
-  kira: { outfits: ["formal"], face: [423, 232, 211, 257] },
+  kira: { outfits: ["formal"], face: [423, 232, 211, 266] },
   jannah: { outfits: ["formal"], face: [373, 269, 247, 289] },
-  dasha: { outfits: ["formal"], face: [482, 234, 200, 267] },
+  dasha: { outfits: ["formal"], face: [482, 234, 200, 281] },
   xinyi: { outfits: ["formal"], face: [407, 265, 198, 237] },
   suhaila: { outfits: ["white", "home"], face: [393, 188, 240, 326] },
 };

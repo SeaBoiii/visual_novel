@@ -33,9 +33,10 @@ body { overflow: hidden; overscroll-behavior: none; }
   transform: translateX(-50%);
   transition: left .5s var(--out), top .5s var(--out), height .5s var(--out);
 }
-.actor__body { position: absolute; inset: 0; transition: filter .3s; animation: breathe 5.2s ease-in-out infinite; transform-origin: 50% 100%; }
+.actor__body { position: absolute; inset: 0; transition: filter .3s, opacity .3s; animation: breathe 5.2s ease-in-out infinite; transform-origin: 50% 100%; }
 .actor:nth-child(2) .actor__body { animation-delay: -1.7s; }
 .actor:nth-child(3) .actor__body { animation-delay: -3.1s; }
+.actor__body.is-coming { opacity: 0; }
 .actor.is-quiet .actor__body { filter: brightness(.84) saturate(.8); }
 .actor.is-blinking .figure__blink { display: block; }
 @keyframes breathe { 50% { transform: scaleY(1.006); } }

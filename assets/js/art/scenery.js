@@ -1,4 +1,4 @@
-// The 26 places. Each is one painting, in assets/art/places, and lends the
+// The places. Each is one painting, in assets/art/places, and lends the
 // interface four inks: `band` behind the words, `ink` for them, `accent` for
 // names and choices, and `muted` for the rest. tools/check.mjs fails if any of
 // them is hard to read.
@@ -15,6 +15,7 @@ const PLACES = {
   bedroom: { name: "Bedok flat, night", inks: { band: "#17122f", ink: "#f2ecff", accent: "#7fe0e8", muted: "#9d93c9" } },
   bedroom_dawn: { name: "Bedok flat, morning", inks: { band: "#17122f", ink: "#f2ecff", accent: "#7fe0e8", muted: "#9d93c9" } },
   office: { name: "War room, night", inks: { band: "#0b1835", ink: "#e9f3ff", accent: "#5fe3ba", muted: "#8fa8d0" } },
+  office_dawn: { name: "War room, dawn", inks: { band: "#1d2a48", ink: "#f5f1ea", accent: "#ffb78c", muted: "#a9b6d3" } },
   office_alert: { name: "War room, incident", inks: { band: "#26091f", ink: "#ffece6", accent: "#ff7a66", muted: "#cf93a4" } },
   preschool: { name: "Preschool, afternoon", weather: "motes", inks: { band: "#4a2027", ink: "#fff2dc", accent: "#ffc65c", muted: "#dba595" } },
   preschool_evening: { name: "Preschool, after pickup", weather: "motes", inks: { band: "#4a2027", ink: "#fff2dc", accent: "#ffc65c", muted: "#dba595" } },
