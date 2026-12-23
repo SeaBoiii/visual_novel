@@ -1,251 +1,191 @@
-﻿import http.server
-import socketserver
-import os
-import cgi
+#!/usr/bin/env python3
+"""Serve the story, and let the editor save to disk.
+
+    python3 server.py              http://localhost:8000
+    python3 server.py --port 9000
+    python3 server.py --lan        also reachable from a phone on your Wi-Fi
+
+Only this computer can save. Other devices can read and play.
+Needs Python 3.8 or newer, and nothing else.
+"""
+
+import argparse
 import json
+import os
+import re
+import socket
+import tempfile
 import urllib.request
-import threading
-import time
-from urllib.parse import urlparse, parse_qs
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import parse_qs, urlparse
 
-PORT = 8000
-ROOT = os.path.abspath(os.path.dirname(__file__))
-IMAGES_DIR = os.path.join(ROOT, "images")
-DATA_DIR = os.path.join(ROOT, "data")
-STORY_PATH = os.path.join(DATA_DIR, "story.json")
-
-_jobs = {}
-_jobs_lock = threading.Lock()
-_job_counter = 0
+ROOT = Path(__file__).resolve().parent
+STORY = ROOT / "data" / "story.json"
+IMAGES = ROOT / "images"
+MAX_STORY = 20 * 1024 * 1024
+MAX_IMAGE = 15 * 1024 * 1024
 
 
-def safe_slug(value: str) -> str:
-    keep = []
-    for ch in value.lower():
-        if ch.isalnum():
-            keep.append(ch)
-        elif ch in ("-", "_"):
-            keep.append(ch)
-        else:
-            keep.append("-")
-    slug = "".join(keep).strip("-")
-    return slug or "scene"
+def image_type(data):
+    """The file extension an image's first bytes call for, or None."""
+    if data.startswith(b"\x89PNG\r\n\x1a\n"):
+        return ".png"
+    if data.startswith(b"\xff\xd8\xff"):
+        return ".jpg"
+    if data[:6] in (b"GIF87a", b"GIF89a"):
+        return ".gif"
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        return ".webp"
+    if data[4:12] in (b"ftypavif", b"ftypavis"):
+        return ".avif"
+    return None
 
 
-def unique_filename(base: str, ext: str) -> str:
-    if not ext.startswith(".") and ext:
-        ext = f".{ext}"
-    filename = f"{base}{ext}"
-    path = os.path.join(IMAGES_DIR, filename)
-    if not os.path.exists(path):
-        return filename
-    counter = 2
-    while True:
-        filename = f"{base}-{counter}{ext}"
-        path = os.path.join(IMAGES_DIR, filename)
-        if not os.path.exists(path):
-            return filename
-        counter += 1
+def write_atomically(path, data):
+    """Write beside the file, then swap, so a crash can't leave half a file."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    handle, temporary = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.")
+    try:
+        with os.fdopen(handle, "wb") as file:
+            file.write(data)
+        os.chmod(temporary, 0o644)
+        os.replace(temporary, path)
+    except BaseException:
+        os.unlink(temporary)
+        raise
 
 
-def create_job():
-    global _job_counter
-    with _jobs_lock:
-        _job_counter += 1
-        job_id = f"job-{int(time.time())}-{_job_counter}"
-        _jobs[job_id] = {
-            "status": "queued",
-            "progress": 0,
-            "path": "",
-            "error": "",
-        }
-    return job_id
+def save_image(name, data):
+    extension = image_type(data)
+    if not extension:
+        raise ValueError("That isn't a PNG, JPEG, GIF, WebP or AVIF image.")
+    stem = re.sub(r"[^a-z0-9_-]+", "-", Path(name).stem.lower()).strip("-") or "image"
+    path, count = IMAGES / f"{stem}{extension}", 2
+    while path.exists():
+        path, count = IMAGES / f"{stem}-{count}{extension}", count + 1
+    write_atomically(path, data)
+    return f"images/{path.name}"
 
 
-def update_job(job_id, **kwargs):
-    with _jobs_lock:
-        job = _jobs.get(job_id)
-        if not job:
-            return
-        job.update(kwargs)
+class Handler(SimpleHTTPRequestHandler):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory=str(ROOT), **kwargs)
 
+    def end_headers(self):
+        self.send_header("Cache-Control", "no-cache")
+        super().end_headers()
 
-def get_job(job_id):
-    with _jobs_lock:
-        return dict(_jobs.get(job_id, {}))
+    def log_message(self, format, *args):
+        if not str(args[1] if len(args) > 1 else "").startswith(("2", "3")):
+            super().log_message(format, *args)
 
+    # -- the editor's requests ------------------------------------------------
 
-class UploadHandler(http.server.SimpleHTTPRequestHandler):
-    def do_GET(self):
-        parsed = urlparse(self.path)
-        if parsed.path == "/upload-status":
-            return self.handle_upload_status(parsed)
-        if parsed.path == "/story":
-            return self.handle_story_get()
-        return super().do_GET()
+    def may_edit(self):
+        """This computer only, and only from our own page.
 
-    def do_POST(self):
-        parsed = urlparse(self.path)
-        if parsed.path == "/upload":
-            return self.handle_upload_file()
-        if parsed.path == "/upload-url":
-            return self.handle_upload_url()
-        if parsed.path == "/save-story":
-            return self.handle_story_save()
-        self.send_error(404, "Not Found")
+        A page on another site can't send the custom header without asking
+        first, and we never say yes. Checking Host stops DNS rebinding.
+        """
+        host = (self.headers.get("Host") or "").rsplit(":", 1)[0]
+        return (
+            self.client_address[0] in ("127.0.0.1", "::1")
+            and host in ("localhost", "127.0.0.1", "[::1]")
+            and self.headers.get("X-Story-Editor") == "1"
+        )
 
-    def handle_upload_status(self, parsed):
-        query = parse_qs(parsed.query)
-        job_id = query.get("id", [""])[0]
-        if not job_id:
-            self.send_error(400, "Missing id")
-            return
-        job = get_job(job_id)
-        if not job:
-            self.send_error(404, "Not Found")
-            return
-        self.respond_json(job)
+    def body(self, limit):
+        length = int(self.headers.get("Content-Length") or 0)
+        if not 0 < length <= limit:
+            raise ValueError(f"That's too big. The most is {limit // 1024 // 1024} MB." if length else "Nothing was sent.")
+        return self.rfile.read(length)
 
-    def handle_story_get(self):
-        if not os.path.exists(STORY_PATH):
-            self.send_error(404, "Not Found")
-            return
-        with open(STORY_PATH, "rb") as f:
-            data = f.read()
-        self.send_response(200)
+    def reply(self, status, payload):
+        data = json.dumps(payload).encode()
+        self.send_response(status)
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
         self.wfile.write(data)
 
-    def handle_story_save(self):
-        os.makedirs(DATA_DIR, exist_ok=True)
-        length = int(self.headers.get("Content-Length", "0"))
-        body = self.rfile.read(length).decode("utf-8")
+    def do_GET(self):
+        if urlparse(self.path).path == "/api/status":
+            return self.reply(200, {"canSave": self.may_edit()})
+        return super().do_GET()
+
+    def do_POST(self):
+        url = urlparse(self.path)
+        if not self.may_edit():
+            self.close_connection = True
+            return self.reply(403, {"error": "Only the editor on this computer can save."})
         try:
-            payload = json.loads(body)
-        except json.JSONDecodeError:
-            self.send_error(400, "Invalid JSON")
-            return
-        if not isinstance(payload, dict) or "scenes" not in payload:
-            self.send_error(400, "Invalid story payload")
-            return
-        with open(STORY_PATH, "w", encoding="utf-8") as f:
-            json.dump(payload, f, ensure_ascii=False, indent=2)
-        self.respond_json({"ok": True})
+            if url.path == "/api/story":
+                story = json.loads(self.body(MAX_STORY))
+                if not isinstance(story, dict) or not isinstance(story.get("scenes"), dict) or not story["scenes"]:
+                    raise ValueError("That isn't a story.")
+                write_atomically(STORY, (json.dumps(story, ensure_ascii=False, indent=2) + "\n").encode())
+                return self.reply(200, {"saved": True})
+            if url.path == "/api/images":
+                name = parse_qs(url.query).get("name", ["image"])[0]
+                return self.reply(200, {"path": save_image(name, self.body(MAX_IMAGE))})
+            if url.path == "/api/images/fetch":
+                return self.reply(200, {"path": self.fetch_image(json.loads(self.body(65536)))})
+        except (ValueError, OSError) as error:
+            self.close_connection = True
+            return self.reply(400, {"error": str(error)})
+        return self.reply(404, {"error": "Not found."})
 
-    def handle_upload_file(self):
-        os.makedirs(IMAGES_DIR, exist_ok=True)
-        content_type = self.headers.get("Content-Type")
-        if not content_type or "multipart/form-data" not in content_type:
-            self.send_error(400, "Expected multipart/form-data")
-            return
+    @staticmethod
+    def fetch_image(request):
+        address = str(request.get("url", ""))
+        if urlparse(address).scheme not in ("http", "https"):
+            raise ValueError("The address has to start with http:// or https://.")
+        with urllib.request.urlopen(urllib.request.Request(address, headers={"User-Agent": "Mozilla/5.0"}), timeout=20) as response:
+            data = response.read(MAX_IMAGE + 1)
+        if len(data) > MAX_IMAGE:
+            raise ValueError("That image is too big. The most is 15 MB.")
+        return save_image(request.get("name") or urlparse(address).path or "image", data)
 
-        form = cgi.FieldStorage(
-            fp=self.rfile,
-            headers=self.headers,
-            environ={
-                "REQUEST_METHOD": "POST",
-                "CONTENT_TYPE": content_type,
-            },
-        )
 
-        if "file" not in form:
-            self.send_error(400, "Missing file")
-            return
+Handler.extensions_map = {
+    **SimpleHTTPRequestHandler.extensions_map,
+    ".js": "text/javascript",
+    ".mjs": "text/javascript",
+    ".webmanifest": "application/manifest+json",
+    ".woff2": "font/woff2",
+    ".avif": "image/avif",
+    ".webp": "image/webp",
+}
 
-        file_item = form["file"]
-        if not getattr(file_item, "filename", None):
-            self.send_error(400, "Missing filename")
-            return
 
-        desired = form.getfirst("name", "")
-        base = safe_slug(desired) if desired else safe_slug(os.path.splitext(file_item.filename)[0])
-        ext = os.path.splitext(file_item.filename)[1]
-        filename = unique_filename(base, ext)
-
-        dest_path = os.path.join(IMAGES_DIR, filename)
-        with open(dest_path, "wb") as f:
-            f.write(file_item.file.read())
-
-        self.respond_json({"path": f"images/{filename}"})
-
-    def handle_upload_url(self):
-        os.makedirs(IMAGES_DIR, exist_ok=True)
-        length = int(self.headers.get("Content-Length", "0"))
-        body = self.rfile.read(length).decode("utf-8")
+def lan_address():
+    """This computer's address on the local network. Nothing is sent."""
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as probe:
         try:
-            payload = json.loads(body)
-        except json.JSONDecodeError:
-            self.send_error(400, "Invalid JSON")
-            return
-
-        url = payload.get("url", "").strip()
-        if not url:
-            self.send_error(400, "Missing url")
-            return
-
-        desired = payload.get("name", "")
-        base = safe_slug(desired) if desired else "scene"
-
-        job_id = create_job()
-        update_job(job_id, status="downloading", progress=0)
-
-        thread = threading.Thread(
-            target=download_url,
-            args=(job_id, url, base),
-            daemon=True,
-        )
-        thread.start()
-
-        self.respond_json({"id": job_id})
-
-    def respond_json(self, payload):
-        body = json.dumps(payload).encode("utf-8")
-        self.send_response(200)
-        self.send_header("Content-Type", "application/json")
-        self.send_header("Content-Length", str(len(body)))
-        self.end_headers()
-        self.wfile.write(body)
+            probe.connect(("10.255.255.255", 1))
+            return probe.getsockname()[0]
+        except OSError:
+            return None
 
 
-def download_url(job_id, url, base):
-    try:
-        with urllib.request.urlopen(url) as resp:
-            content_type = resp.headers.get("Content-Type", "")
-            length = resp.headers.get("Content-Length")
-            total = int(length) if length and length.isdigit() else None
+def main():
+    parser = argparse.ArgumentParser(description="Serve the story and its editor.")
+    parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--lan", action="store_true", help="let other devices on your network play")
+    options = parser.parse_args()
 
-            ext = ""
-            if "image/" in content_type:
-                ext = "." + content_type.split("image/")[-1].split(";")[0].strip()
-            if not ext:
-                parsed = urlparse(url)
-                ext = os.path.splitext(parsed.path)[1]
-            if not ext:
-                ext = ".jpg"
-
-            filename = unique_filename(base, ext)
-            dest_path = os.path.join(IMAGES_DIR, filename)
-
-            downloaded = 0
-            with open(dest_path, "wb") as f:
-                while True:
-                    chunk = resp.read(1024 * 128)
-                    if not chunk:
-                        break
-                    f.write(chunk)
-                    downloaded += len(chunk)
-                    if total:
-                        pct = int((downloaded / total) * 100)
-                        update_job(job_id, progress=min(99, pct))
-            update_job(job_id, status="done", progress=100, path=f"images/{filename}")
-    except Exception as exc:
-        update_job(job_id, status="error", progress=0, error=str(exc))
+    with ThreadingHTTPServer(("0.0.0.0" if options.lan else "127.0.0.1", options.port), Handler) as server:
+        print(f"Play    http://localhost:{options.port}")
+        print(f"Edit    http://localhost:{options.port}/editor.html")
+        if options.lan and lan_address():
+            print(f"Phone   http://{lan_address()}:{options.port}")
+        print("Ctrl+C to stop.")
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            print()
 
 
 if __name__ == "__main__":
-    os.chdir(ROOT)
-    with socketserver.TCPServer(("", PORT), UploadHandler) as httpd:
-        print(f"Serving on http://localhost:{PORT}")
-        httpd.serve_forever()
+    main()

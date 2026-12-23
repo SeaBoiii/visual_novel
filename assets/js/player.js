@@ -115,6 +115,22 @@ class Player {
     $("#title-menu button").focus({ focusVisible: false, preventScroll: true });
   }
 
+  /** Play one scene of a story that's being edited, staying on the same line if we can. */
+  preview({ story, scene, stay, assume }) {
+    const { state } = this.game;
+    const line = stay && this.playing && state?.scene === scene && state.pick === null ? state.i : 0;
+    this.story = this.game.story = story;
+    this.game.scripts.clear();
+    try {
+      this.game.start(scene, { flags: assume.flags, meters: MOODS[assume.mood] });
+    } catch (error) {
+      this.#say(error.message);
+      return;
+    }
+    while (this.game.state.i < line && this.game.state.scene === scene && this.game.state.i < this.game.state.play.beats.length - 1) this.game.advance();
+    this.#enter({});
+  }
+
   async begin() {
     if (store.autosave && !(await this.confirm("Start again from the beginning? Your place in this story will be lost. Saves and postcards are kept.", "Start again"))) return;
     this.#sound();
@@ -656,6 +672,16 @@ async function loadStory() {
   return response.json();
 }
 
+// The editor shows this page in a frame, and sends it the story as it's written.
+const MOODS = { start: {}, warm: { affection: 80, trust: 80, tension: 10 }, cold: { affection: 20, trust: 20, tension: 85 } };
+function listen(player) {
+  addEventListener("message", ({ origin, source, data }) => {
+    if (origin !== location.origin || source !== parent || data?.type !== "play" || !data.story.scenes[data.scene]) return;
+    player.preview(data);
+  });
+  parent.postMessage({ type: "ready" }, location.origin);
+}
+
 async function boot() {
   try {
     const story = await loadStory();
@@ -673,6 +699,7 @@ async function boot() {
       player.title();
     }
     app.classList.add("is-ready");
+    if (parent !== window) listen(player);
   } catch (error) {
     console.error(error);
     app.replaceChildren(h("div.trouble",

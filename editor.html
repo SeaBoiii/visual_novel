@@ -1,207 +1,55 @@
-﻿<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Story Editor</title>
-    <link rel="stylesheet" href="assets/css/style.css" />
-    <link rel="stylesheet" href="assets/css/editor.css" />
-  </head>
-  <body>
-    <main class="app">
-      <header class="hero">
-        <div class="hero__title">
-          <h1>Story Editor</h1>
-          <p class="tagline">Build chapters, see branches, and preview affection paths.</p>
-          <div class="mode-toggle">
-            <a class="btn btn--ghost" href="index.html">Back to Game</a>
-          </div>
-        </div>
-        <div class="meters">
-          <div class="meter">
-            <div class="meter__label">Tip</div>
-            <div class="meter__bar">
-              <div class="meter__fill" style="width: 100%"></div>
-            </div>
-            <p class="meter__hint">Click a node in the graph to edit it.</p>
-          </div>
-        </div>
-      </header>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Editor · Crosswinds in Sapa</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0f2f2c">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/editor.css">
+</head>
+<body>
+  <div class="editor" id="editor" data-pane="map">
+    <header class="top">
+      <h1 id="name">Editor</h1>
+      <p class="top__status" id="status" role="status"></p>
+      <div class="top__tools" id="tools"></div>
+    </header>
 
-      <section class="graph">
-        <div class="graph__header">
-          <h3>Branching Map</h3>
-          <div class="graph__actions">
-            <button id="endingLayoutBtn" class="btn btn--ghost" type="button">Ending Layout</button>
-          </div>
-        </div>
-        <div class="graph__badge-legend">
-          <div class="graph__badge-legend-item">
-            <span class="graph-badge graph-badge--auto">A</span>
-            Auto endings
-          </div>
-          <div class="graph__badge-legend-item">
-            <span class="graph-badge graph-badge--hide">H</span>
-            Hide chosen
-          </div>
-          <div class="graph__badge-legend-item">
-            <span class="graph-badge graph-badge--priority">7</span>
-            Priority
-          </div>
-          <div class="graph__badge-legend-item">
-            <span class="graph-badge graph-badge--chapters">3</span>
-            Min chapters
-          </div>
-        </div>
-        <div id="graphLegend" class="graph__legend"></div>
-        <div id="graphCanvas" class="graph__canvas"></div>
-      </section>
+    <nav class="scenes" id="scenes" aria-label="Scenes">
+      <div class="scenes__find">
+        <input type="search" id="find" placeholder="Find" aria-label="Find a scene or a line" autocomplete="off">
+        <button class="button" type="button" id="add">New scene</button>
+      </div>
+      <div class="scenes__list" id="list"></div>
+    </nav>
 
-      <section class="preview" id="preview">
-        <div class="preview__header">
-          <div>
-            <h3>Live Preview</h3>
-            <p class="preview__hint">Click a node in the map to jump here and test choices.</p>
-          </div>
-          <div class="preview__actions">
-            <button id="previewResetBtn" class="btn btn--ghost" type="button">Restart Preview</button>
-          </div>
-        </div>
-        <div id="previewMeters" class="meters meters--horizontal"></div>
-        <div class="scene">
-          <p id="previewSceneLabel" class="scene__label"></p>
-          <h2 id="previewSceneTitle" class="scene__title"></h2>
-          <img id="previewSceneImage" class="scene__image" alt="" />
-          <p id="previewSceneText" class="scene__text"></p>
-          <div id="previewChoices" class="choices"></div>
-        </div>
-      </section>
-
-      <section class="editor" id="editor">
-        <div class="editor__header">
-          <div>
-            <h3>Story Builder</h3>
-            <p>Change scenes, branching, and affection effects. Export JSON when ready.</p>
-          </div>
-          <div class="editor__actions">
-            <button id="applyStoryBtn" class="btn" type="button">Apply To Preview</button>
-            <button id="exportStoryBtn" class="btn btn--ghost" type="button">Export JSON</button>
-          </div>
-        </div>
-
-        <div class="editor__grid">
-          <div class="panel">
-            <div class="panel__header">
-              <h4>Characters</h4>
-            </div>
-            <div id="characterEditor"></div>
-          </div>
-
-          <div class="panel">
-            <div class="panel__header">
-              <h4>Scenes</h4>
-              <button id="addSceneBtn" class="btn btn--ghost" type="button">Add Scene</button>
-            </div>
-            <div id="sceneList" class="scene-list"></div>
-            <div class="panel__footer">
-              <p class="hint">Click a scene to edit it. Missing targets show in red.</p>
-            </div>
-          </div>
-
-          <div class="panel panel--scene">
-            <div class="panel__header">
-              <h4>Scene Editor</h4>
-              <button id="deleteSceneBtn" class="btn btn--ghost" type="button">Delete Scene</button>
-            </div>
-            <div class="form">
-              <label>
-                Scene Id
-                <input id="sceneIdInput" type="text" />
-              </label>
-              <label>
-                Label
-                <input id="sceneLabelInput" type="text" />
-              </label>
-              <label>
-                Title
-                <input id="sceneTitleInput" type="text" />
-              </label>
-              <label>
-                Image URL or Path
-                <input id="sceneImageInput" type="text" placeholder="images/your-scene.jpg" />
-              </label>
-              <label>
-                Local Image (save to images/)
-                <input id="sceneImageFile" type="file" accept="image/*" />
-              </label>
-              <label>
-                Upload From URL
-                <div class="upload-row">
-                  <input id="sceneImageUrl" type="text" placeholder="https://..." />
-                  <button id="uploadUrlBtn" class="btn btn--ghost" type="button">Fetch</button>
-                </div>
-              </label>
-              <div class="upload-status" id="uploadStatus">
-                <div class="upload-bar">
-                  <div class="upload-bar__fill" id="uploadBar"></div>
-                </div>
-                <span id="uploadLabel">Idle</span>
-              </div>
-              <label>
-                Text
-                <textarea id="sceneTextInput" rows="4"></textarea>
-              </label>
-              <label class="form-toggle">
-                <input id="sceneAutoEndingsInput" type="checkbox" />
-                Auto-trigger endings in this scene
-              </label>
-            </div>
-
-            <div class="choices-editor">
-              <div class="panel__header">
-                <h4>Choices</h4>
-                <button id="addChoiceBtn" class="btn btn--ghost" type="button">Add Choice</button>
-              </div>
-              <div id="choicesEditor"></div>
-            </div>
-          </div>
-
-          <div class="panel">
-            <div class="panel__header">
-              <h4>Story JSON</h4>
-            </div>
-            <textarea id="storyJson" class="json-area" rows="20"></textarea>
-            <div class="panel__footer">
-              <button id="importStoryBtn" class="btn btn--ghost" type="button">Import JSON</button>
-            </div>
-          </div>
-
-          <div class="panel panel--endings">
-            <div class="panel__header">
-              <h4>Endings</h4>
-              <button id="addEndingBtn" class="btn btn--ghost" type="button">Add Ending</button>
-            </div>
-            <div id="endingList" class="ending-list"></div>
-            <div class="panel__footer">
-              <p class="hint">Click an ending to edit its rules and text.</p>
-            </div>
-          </div>
-
-          <div class="panel">
-            <div class="panel__header">
-              <h4>Ending Editor</h4>
-            </div>
-            <div id="endingEditor" class="ending-editor"></div>
-            <div class="panel__footer">
-              <p class="hint">Select an ending to edit its details.</p>
-            </div>
-          </div>
-        </div>
-      </section>
+    <main class="work">
+      <div class="work__tabs" role="tablist" aria-label="View">
+        <button type="button" role="tab" data-view="map" aria-controls="map">Map</button>
+        <button type="button" role="tab" data-view="preview" aria-controls="preview">Preview</button>
+        <button type="button" role="tab" data-view="problems" aria-controls="problems">Problems</button>
+      </div>
+      <section class="map" id="map" aria-label="Map of the story"></section>
+      <section class="preview" id="preview" aria-label="Preview"></section>
+      <section class="problems" id="problems" aria-label="Problems"></section>
     </main>
 
-    <script src="data/story.js"></script>
-    <script src="assets/js/script.js"></script>
-    <script src="assets/js/editor.js"></script>
-  </body>
+    <section class="inspector" id="inspector" aria-label="The selected scene"></section>
+
+    <nav class="dock" aria-label="Panes">
+      <button type="button" data-pane="scenes">Scenes</button>
+      <button type="button" data-pane="map">Map</button>
+      <button type="button" data-pane="inspector">Write</button>
+      <button type="button" data-pane="preview">Preview</button>
+      <button type="button" data-pane="problems">Problems</button>
+    </nav>
+  </div>
+
+  <dialog class="sheet-dialog" id="dialog"></dialog>
+  <noscript><p>The editor needs JavaScript.</p></noscript>
+  <script type="module" src="assets/js/editor/editor.js"></script>
+</body>
 </html>

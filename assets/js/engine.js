@@ -271,9 +271,13 @@ export class Game {
     return this.scripts.get(key);
   }
 
-  start(sceneId = this.story.start) {
+  /** `assume` starts as if things had happened already: { flags, meters }. */
+  start(sceneId = this.story.start, assume = {}) {
+    const state = Game.blank(this.story);
+    for (const flag of assume.flags || []) state.flags[flag] = 1;
+    for (const meter of METERS) if (assume.meters?.[meter] !== undefined) for (const id in state.meters[meter]) state.meters[meter][id] = clamp(assume.meters[meter]);
     this.history = [];
-    this.state = this.#enter(Game.blank(this.story), sceneId);
+    this.state = this.#enter(state, sceneId);
     return this;
   }
 

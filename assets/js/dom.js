@@ -15,7 +15,9 @@ export function h(tag, props = {}, ...children) {
     else if (key === "style") node.style.cssText = value;
     else if (key === "dataset") Object.assign(node.dataset, value);
     else if (key === "svg") node.innerHTML = value; // only ever our own drawings
-    else if (key.startsWith("on") || key in node) node[key] = value;
+    // Not node.onclick: there, a handler that happens to return false cancels the event.
+    else if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+    else if (key in node && key !== "list") node[key] = value;
     else node.setAttribute(key, value === true ? "" : value);
   }
   node.append(...children.flat(Infinity).filter((child) => child !== null && child !== undefined && child !== false));
