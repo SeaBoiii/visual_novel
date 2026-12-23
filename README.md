@@ -1,352 +1,134 @@
-# Crosswinds in Sapa — Branching Narrative Visual Novel
+# Crosswinds in Sapa
 
-[![Deploy to GitHub Pages](https://github.com/SeaBoiii/visual_novel/actions/workflows/deploy.yml/badge.svg)](https://github.com/SeaBoiii/visual_novel/actions/workflows/deploy.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+A visual novel for the browser. Five women have asked you a question. You've answered every one of them with *maybe*, and they've all given you until Friday.
 
-> A browser-based, choice-driven visual novel where every decision shapes relationships and destinies.
+It runs on phones, tablets and computers, needs no build step and has no dependencies. All the art is drawn in code.
 
-## 📖 About
+- **Play:** <https://seaboiii.github.io/visual_novel/>
+- **86 scenes, 15 endings, about 25 minutes a playthrough.** Each ending is a postcard, and a blank one gives you a hint.
 
-**Crosswinds in Sapa** is an interactive narrative experience that puts you in the shoes of a Singaporean engineer facing one of life's most profound decisions. Navigate through a complex web of relationships with five unique characters, where your choices influence three invisible meters—**Affection**, **Trust**, and **Tension**—leading to multiple branching paths and endings.
+## Run it
 
-### The Story
+You need Python 3.8 or newer.
 
-On a restless night, a single choice can no longer be postponed. Five names press into a single decision:
-- A **brilliant boss** who respects competence like truth
-- A **preschool teacher** whose warmth feels like home  
-- A **Kazakh traveller** met in Sapa who turns mist into permanence
-- A **close friend** who knows your patterns and still chooses gentleness
-- An **ex-nurse** you once loved, re-met by fate on a sacred journey in Mecca
-
-Every moment shifts the invisible relationship meters, and the ending isn't decided by love alone, but by whether you become someone safe to choose.
-
-## ✨ Key Features
-
-### 🎮 Gameplay
-- **Branching narrative** with multiple condition-based endings
-- **Dynamic relationship system** tracking Affection, Trust, and Tension for each character
-- **Save/Load system** with multiple save slots (stored in browser localStorage)
-- **Story log** to review your journey
-- **Back button** to reconsider recent choices
-- **Per-scene choice hiding** on return visits (optional)
-
-### 🛠️ Editor Features
-- **Visual node graph** with pan & zoom for story flow visualization
-- **Live preview mode** to test your story changes in real-time
-- **Scene editor** with full control over dialogue, choices, and branching
-- **Ending condition builder** with visual rule editor
-- **Image management** with local uploads and URL fetching
-- **JSON import/export** for version control and collaboration
-- **Auto-save to disk** via local Python server
-
-### 🚀 Deployment
-- **GitHub Pages ready** with included workflow
-- **Self-contained** - no build process required
-- **Mobile responsive** design
-
-## 🎯 Quick Start
-
-### Prerequisites
-
-- **Python 3.6+** (for local development server)
-- A modern web browser (Chrome, Firefox, Safari, or Edge)
-- Git (for cloning the repository)
-
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/SeaBoiii/visual_novel.git
-   cd visual_novel
-   ```
-
-2. **Start the local server**
-   ```bash
-   python server.py
-   ```
-   
-   The server will start on `http://localhost:8000`
-
-3. **Open in your browser**
-   - **Play the game**: [http://localhost:8000/index.html](http://localhost:8000/index.html)
-   - **Edit the story**: [http://localhost:8000/editor.html](http://localhost:8000/editor.html)
-
-> **Note**: The Python server is required for local development to handle CORS issues when loading JSON files and to enable image upload features in the editor.
-
-## 📁 Project Structure
-
-```
-.
-├─ assets/
-│  ├─ css/              # Stylesheets for game and editor
-│  └─ js/               # Game engine and editor logic
-├─ data/
-│  ├─ story.json        # Story content (scenes, characters, meters)
-│  ├─ endings.json      # Endings + conditions
-│  └─ story.js          # Fallback story data for static hosting
-├─ images/              # Game images and backgrounds
-├─ index.html           # Game player interface
-├─ editor.html          # Story editor interface
-├─ server.py            # Local development server
-└─ .github/
-   └─ workflows/
-      └─ deploy.yml     # GitHub Pages deployment workflow
+```bash
+python3 server.py          # http://localhost:8000
+python3 server.py --lan    # also playable from a phone on the same Wi-Fi
 ```
 
-## 🎨 Editing Your Story
+The editor is at <http://localhost:8000/editor.html>.
 
-The **story source of truth** is `data/story.json`. You can modify it in two ways:
+## Controls
 
-### 1. Using the Visual Editor (Recommended)
+| | Keyboard | Touch |
+|---|---|---|
+| Go on | <kbd>Space</kbd>, <kbd>Enter</kbd> or <kbd>→</kbd> | Tap, or swipe left |
+| Go back, even past a choice | <kbd>←</kbd> or <kbd>Backspace</kbd> | Swipe right |
+| Choose | <kbd>1</kbd>–<kbd>9</kbd>, or <kbd>↑</kbd> <kbd>↓</kbd> then <kbd>Enter</kbd> | Tap |
+| Log | <kbd>L</kbd> | Swipe up on the picture |
+| Hide the words | <kbd>H</kbd> | Swipe down on the words |
+| Auto, skip what you've read | <kbd>A</kbd>, <kbd>F</kbd> | Buttons |
+| Saves, people, postcards | <kbd>S</kbd>, <kbd>P</kbd>, <kbd>C</kbd> | Menu |
+| Sound, help, menu | <kbd>M</kbd>, <kbd>?</kbd>, <kbd>Esc</kbd> | Menu |
 
-1. Open `http://localhost:8000/editor.html` in your browser
-2. Use the **node graph** to visualize story flow and click nodes to edit them
-3. In the **Scene Editor** panel:
-   - Modify scene text, titles, and images
-   - Add or remove choices
-   - Set relationship meter effects for each choice
-4. In the **Ending Editor** panel:
-   - Create endings with custom conditions
-   - Set priority and requirements
-5. Click **"Apply To Preview"** to test changes immediately
-6. Click **"Export JSON"** to download your story (the server auto-saves to disk)
+Settings has text size, text speed, reduced motion, and whether choices show their effects before or after you pick them.
 
-### 2. Manual JSON Editing
+## Edit the story
 
-Edit `data/story.json` directly in your text editor. The file structure includes:
-- `characters`: Define character names and initial meter values
-- `scenes`: Array of scene objects with dialogue, choices, and effects
-- (Endings are stored separately in `data/endings.json`)
+Open the editor and click a scene on the map. The form on the right has everything about it. The Preview tab plays the real game, from that scene, as you type.
 
-## 🎭 Story Configuration
+Your changes are kept in the browser until you press **Save**, which writes `data/story.json`. On a copy with no `server.py` behind it, such as GitHub Pages, the button downloads the file instead.
 
-### Character Meters
+| | |
+|---|---|
+| Save | <kbd>Ctrl</kbd>+<kbd>S</kbd> |
+| Undo, redo | <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> |
+| Play the scene in the preview | <kbd>Ctrl</kbd>+<kbd>Enter</kbd> |
+| Find a scene or a line | <kbd>/</kbd> |
+| Walk the map | Arrow keys |
 
-Each character has three relationship meters that range from 0-100:
-- **Affection**: Romantic interest and emotional connection
-- **Trust**: Reliability and faith in the relationship  
-- **Tension**: Conflict and unresolved issues
+### Writing a scene
 
-### Scene Structure
+One line is one moment. The reader taps to see the next.
 
-Basic scene example:
-```json
+```text
+The lift doors open on eight.
+@stage kira:serious
+Kira (serious): “Sit down.”
+Kira (tired): She looks at the clock.
+You: “All right.”
+Dasha [text]: Fog again
+Dasha [voice]: “It's me. I know it's late.”
+@bg kopitiam
+[if told_kira] Kira (soft): “You did tell me.”
+Say it, then. No *or*.
+```
+
+| Markup | Meaning |
+|---|---|
+| `Name (expression): “…”` | Someone speaks. Without quotation marks, it's something they do. |
+| `Name [text]:` and `Name [voice]:` | A message, or a voice note |
+| `@stage kira:amused almah.home:soft` | Who's there: `person.outfit:expression`. On its own, it clears the stage. |
+| `@bg place` | Move somewhere else, mid-scene |
+| `[if condition]` | Show the line only if the condition holds |
+| `*words*` | Italics |
+
+A condition is made of these, joined with `&`, `|`, `!` and brackets:
+
+- `told_kira`: a flag that a choice has set
+- `seen.g_seat`: the reader has been through that scene
+- `trust.kira >= 60`: a meter, which runs from 0 to 100. The meters are `affection`, `trust` and `tension`. Use `sum`, `max` or `min` in place of a name for everyone together.
+
+### `data/story.json`
+
+```jsonc
 {
-  "id": "scene_01",
-  "label": "Chapter 1",
-  "title": "A Sleepless Night",
-  "text": "Your phone lies face-down on the nightstand...",
-  "image": "images/night_room.jpg",
-  "choices": [
-    {
-      "text": "Think about work",
-      "effects": [
-        { "character": "kira", "meter": "affection", "delta": 5 }
-      ],
-      "nextScene": "scene_02a"
+  "title": "…", "tagline": "…", "start": "p_pass",
+  "characters": [{ "id": "kira", "name": "Kira", "role": "…", "bio": "…", "color": "#b3432b" }],
+  "extras": ["Priya"],            // others who speak
+  "chapters": [{ "label": "Prologue", "title": "The Pass", "note": "Last November" }],
+  "meters": { "trust": { "kira": 30 } },
+  "scenes": {
+    "g_seat": {
+      "label": "Chapter Five", "title": "One Chair", "place": "Table four",
+      "bg": "gala",               // a drawn place, or use "image": "images/gala.jpg"
+      "skip": [{ "if": "!invited", "to": "g_speech" }],
+      "enter": [{ "if": "late", "effects": { "trust": { "kira": -4 } }, "set": ["was_late"] }],
+      "text": "…",
+      "choices": [{
+        "text": "“Have my chair.”", "next": "g_speech", "who": "kira",
+        "if": "…", "effects": { "trust": { "kira": 7 } }, "set": ["came_clean"], "reply": "…"
+      }]
+      // or "next": "g_speech", or "next": [{ "if": "…", "to": "…" }, { "to": "…" }]
+      // or "ending": { "hint": "…", "bg": "gala", "cast": "kira:amused" }
     }
-  ]
+  }
 }
 ```
 
-### Per-Scene Choice Hiding
+## Check it
 
-Hide previously selected choices when returning to a scene:
-```json
-{
-  "id": "scene_hub",
-  "hideChosenChoicesOnReturn": true,
-  "choices": [...]
-}
+```bash
+node tools/check.mjs    # broken links, conditions and names; 1,500 playthroughs; contrast
+node --test             # the engine
 ```
 
-### Ending Conditions
+These need Node 20 or newer. Both run before every deploy, and a failure stops it. The check also fails if there's an ending that no playthrough reaches.
 
-Define complex conditions that determine which ending a player sees:
-```json
-{
-  "id": "ending_kira_best",
-  "title": "A New Chapter",
-  "text": "You made your choice...",
-  "priority": 10,
-  "conditions": [
-    {
-      "type": "min",
-      "meter": "affection",
-      "character": "kira",
-      "value": 70
-    },
-    {
-      "type": "max_le",
-      "meter": "tension", 
-      "character": "kira",
-      "value": 30
-    }
-  ]
-}
-```
+## Where things are
 
-#### Supported Condition Types
+| | |
+|---|---|
+| `data/story.json` | The story |
+| `assets/js/engine.js` | The rules: script, conditions, choices, saves. No page needed. |
+| `assets/js/player.js`, `stage.js`, `panel.js` | The game, its picture, and its menus |
+| `assets/js/editor/` | The editor |
+| `assets/js/art/` | The places and the portraits |
+| `assets/js/check.js` | What the editor and `tools/check.mjs` warn about |
+| `server.py` | Serves the files and lets the editor save. Only this computer can save. |
 
-| Type | Description |
-|------|-------------|
-| `min` | Character's meter must be ≥ value |
-| `max_ge` | Character's meter must be ≤ value (highest of all) |
-| `max_le` | Character's meter must be ≤ value |
-| `diff_greater` | Difference between two characters' meters |
-| `diff_abs_lte` | Absolute difference between meters |
-| `top_is` | Specified character must have highest meter |
-| `top_diff_gte` | Top character's lead must be ≥ value |
-| `top_diff_lte` | Top character's lead must be ≤ value |
-| `total_min` | Sum of all a character's meters ≥ value |
-| `total_max` | Sum of all a character's meters ≤ value |
+Pushing to `main` publishes the site to GitHub Pages.
 
-## 🖼️ Managing Images
+## Credits
 
-### Adding Images
-
-1. **Via Editor** (with `server.py` running):
-   - Upload local files using the file input
-   - Fetch images from URLs automatically
-   - Images are saved to `images/` directory
-
-2. **Manually**:
-   - Place image files in the `images/` directory
-   - Reference them in scenes: `"image": "images/your-file.jpg"`
-
-### Supported Formats
-- JPG/JPEG
-- PNG
-- GIF
-- WebP
-
-## 🌐 Deploying to GitHub Pages
-
-This project is ready for one-click deployment to GitHub Pages:
-
-### Setup Instructions
-
-1. **Push to GitHub**
-   ```bash
-   git add .
-   git commit -m "Ready for deployment"
-   git push origin main
-   ```
-
-2. **Enable GitHub Pages**
-   - Go to your repository on GitHub
-   - Navigate to **Settings** → **Pages**
-   - Under **Source**, select **GitHub Actions**
-
-3. **Automatic Deployment**
-   - The included workflow (`.github/workflows/deploy.yml`) will automatically deploy on every push to `main`
-   - Your site will be live at: `https://[username].github.io/[repository-name]`
-
-### Custom Domain (Optional)
-
-To use a custom domain:
-1. Add a `CNAME` file to the repository root
-2. Configure DNS settings with your domain provider
-3. Update GitHub Pages settings with your domain
-
-## 💾 Game Progress & Saves
-
-- **Save Slots**: Three save slots available in-game
-- **Storage**: Saves are stored in browser `localStorage`
-- **Portability**: Saves are browser and device-specific
-- **Back Button**: Undo recent choices without losing progress
-
-## 🔧 Troubleshooting
-
-### Common Issues
-
-**Problem**: Game shows "Failed to load story"
-- **Solution**: Make sure you're running `python server.py` and accessing via `http://localhost:8000`
-
-**Problem**: Images not displaying in editor
-- **Solution**: Ensure `server.py` is running. Image upload requires the server to handle file operations.
-
-**Problem**: Changes not appearing in game
-- **Solution**: 
-  1. Clear your browser cache
-  2. Make sure you clicked "Apply To Preview" in the editor
-  3. Check that `data/story.json` was updated
-
-**Problem**: GitHub Pages deployment failed
-- **Solution**: 
-  1. Check the Actions tab for error details
-  2. Ensure the workflow file has correct permissions
-  3. Verify that GitHub Pages is enabled in repository settings
-
-**Problem**: Save slots not working
-- **Solution**: 
-  1. Check if localStorage is enabled in your browser
-  2. Private/Incognito mode may restrict localStorage
-  3. Clear browser data if saves are corrupted
-
-## 🤝 Contributing
-
-Contributions are welcome! Here's how you can help:
-
-1. **Fork** the repository
-2. **Create** a feature branch (`git checkout -b feature/amazing-feature`)
-3. **Commit** your changes (`git commit -m 'Add amazing feature'`)
-4. **Push** to the branch (`git push origin feature/amazing-feature`)
-5. **Open** a Pull Request
-
-### Areas for Contribution
-- New story content and branches
-- Additional ending conditions
-- UI/UX improvements
-- Mobile optimization
-- Accessibility enhancements
-- Additional language support
-- Bug fixes and performance improvements
-
-## 📝 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Credits
-
-- **Story & Design**: Original narrative experience
-- **Engine**: Custom JavaScript visual novel engine
-- **Editor**: Interactive node-based story editor
-- **Deployment**: GitHub Pages automation
-
-## 📚 Additional Resources
-
-### For Story Writers
-- Study the existing `data/story.json` for examples
-- Use the visual editor's node graph to plan branching paths
-- Test different choice combinations to ensure all paths work
-
-### For Developers  
-- The game engine is in `assets/js/script.js`
-- Editor logic is in `assets/js/editor.js`
-- Styles can be customized in `assets/css/`
-
-### For Players
-- Experiment with different choices to discover all endings
-- Use save slots to explore alternative paths
-- Pay attention to the relationship meters for clues
-
----
-
-## 🎮 Getting Started Checklist
-
-- [ ] Clone the repository
-- [ ] Install Python 3.6+
-- [ ] Run `python server.py`
-- [ ] Open `http://localhost:8000/index.html` to play
-- [ ] Open `http://localhost:8000/editor.html` to create
-- [ ] Make your story changes
-- [ ] Test in the preview mode
-- [ ] Deploy to GitHub Pages
-- [ ] Share your creation!
-
----
-
-**Ready to begin your journey?** Start the server and open the game to experience the story, or dive into the editor to craft your own narrative masterpiece.
-
-For questions, issues, or feature requests, please [open an issue](https://github.com/SeaBoiii/visual_novel/issues) on GitHub.
+The typefaces are [Phudu](https://github.com/duongtrtype/DTPhudu) and [Literata](https://github.com/googlefonts/literata), under the [SIL Open Font License](assets/fonts/OFL.txt).

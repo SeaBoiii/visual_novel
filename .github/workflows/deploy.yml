@@ -22,6 +22,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Check the story and the engine
+        run: |
+          node tools/check.mjs
+          node --test
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
