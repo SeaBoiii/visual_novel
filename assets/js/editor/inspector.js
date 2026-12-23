@@ -218,6 +218,7 @@ export class Inspector {
       field("What happens first", area(choice.reply, (value) => this.edit(`reply${i}`, () => put(choice, "reply", value)), { placeholder: "Nothing. Written like the scene's text." }), null, { quiet: true }),
       this.#fold(`${id}/${i}`, touched || choice.if || choice.set ? `Changes and conditions (${[touched && `${touched} on people`, choice.set && `sets ${choice.set.join(", ")}`, choice.if && "conditional"].filter(Boolean).join(", ")})` : "Changes and conditions", false,
         effects(story, choice.effects, METERS, METER_NAMES, (value) => this.edit(`effects${i}`, () => put(choice, "effects", value))),
+        field("Whose face is beside it", h("select", { onchange: (event) => this.edit(`who${i}`, () => put(choice, "who", event.target.value)) }, [["", "Nobody's"], ...story.characters.map((c) => [c.id, c.name])].map(([value, name]) => h("option", { value, selected: value === (choice.who || "") }, name)))),
         field("Remember", flags(choice.set, (value) => this.edit(`set${i}`, () => put(choice, "set", value))), "Words to check for later, such as told_kira. Put ! in front of one to forget it."),
         field("Offer only if", condition(choice.if, (value) => this.edit(`if${i}`, () => put(choice, "if", value))))));
   }

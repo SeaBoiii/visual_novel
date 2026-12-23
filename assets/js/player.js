@@ -317,8 +317,9 @@ class Player {
     const numbers = store.settings.effects === "before";
     box.replaceChildren(...choices.map((choice, at) => {
       const effects = numbers ? this.#sums(choice.effects) : [];
-      return h("button.choice", { type: "button", onclick: () => this.choose(choice.index), style: `--i:${at}` },
+      return h("button.choice", { type: "button", class: choice.who ? "has-face" : "", onclick: () => this.choose(choice.index), style: `--i:${at}` },
         h("i", { ariaHidden: "true" }, String(at + 1)),
+        choice.who ? h("span.choice__face", { svg: avatar(choice.who), style: `--who:${this.story.characters.find((c) => c.id === choice.who)?.color}`, ariaHidden: "true" }) : null,
         h("span", rich(choice.text), effects.length ? h("small", effects.map((line) => h("em", line))) : null));
     }));
   }
@@ -337,6 +338,8 @@ class Player {
   // The band rises to fit what's in it, in place of jumping there.
   #grow(before) {
     const band = $("#band");
+    const page = $("#page");
+    app.classList.toggle("is-long", page.scrollHeight > page.clientHeight + 2);
     const after = band.offsetHeight;
     if (this.still || !before || Math.abs(after - before) < 4) return;
     band.animate([{ height: `${before}px` }, { height: `${after}px` }], { duration: 240, easing: "cubic-bezier(.2,.7,.2,1)" });
@@ -552,7 +555,8 @@ class Player {
   #input() {
     addEventListener("keydown", (event) => this.#key(event));
 
-    // Taps and swipes. A tap on anything that isn't a control goes on.
+    // Taps and swipes. A tap on anything that isn't a control goes on. The style
+    // sheet's touch-action keeps the browser from taking the swipes for itself.
     let from = null;
     app.addEventListener("pointerdown", (event) => {
       from = event.isPrimary ? { x: event.clientX, y: event.clientY, scroll: $("#page").scrollTop, touch: event.pointerType !== "mouse", inBand: Boolean(event.target.closest("#band")) } : null;

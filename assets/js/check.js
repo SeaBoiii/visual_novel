@@ -109,6 +109,7 @@ export function checkStory(story) {
     (scene.choices || []).forEach((choice, i) => {
       const where = `Choice ${i + 1}`;
       if (!choice.text?.trim()) say("error", `${where} has no words.`);
+      if (choice.who && !people.has(choice.who)) say("error", `${where} shows “${choice.who}”, who isn't in the cast.`);
       condition(choice.if, where);
       target(choice.next, where);
       effects(choice.effects, where);

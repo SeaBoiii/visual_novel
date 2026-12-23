@@ -211,26 +211,31 @@
       "choices": [
         {
           "text": "Kira, 8.14 pm.",
+          "who": "kira",
           "next": "m_kira",
           "if": "!seen.m_kira"
         },
         {
           "text": "Jannah, 9.02 pm.",
+          "who": "jannah",
           "next": "m_jannah",
           "if": "!seen.m_jannah"
         },
         {
           "text": "Dasha, 9.40 pm. A voice note.",
+          "who": "dasha",
           "next": "m_dasha",
           "if": "!seen.m_dasha"
         },
         {
           "text": "Xin Yi, 10.31 pm.",
+          "who": "xinyi",
           "next": "m_xinyi",
           "if": "!seen.m_xinyi"
         },
         {
           "text": "Almahirah, 11.46 pm.",
+          "who": "almah",
           "next": "m_almah",
           "if": "!seen.m_almah"
         }
@@ -532,22 +537,27 @@
       "choices": [
         {
           "text": "Supper. Xin Yi and the others, the usual table.",
+          "who": "xinyi",
           "next": "w_xinyi"
         },
         {
           "text": "Back upstairs. Kira's light is still on.",
+          "who": "kira",
           "next": "w_kira"
         },
         {
           "text": "Tampines, where Jannah is cutting out planets.",
+          "who": "jannah",
           "next": "w_jannah"
         },
         {
           "text": "East Coast, and a video call to Sapa.",
+          "who": "dasha",
           "next": "w_dasha"
         },
         {
           "text": "The hospital. Almahirah has a break at nine.",
+          "who": "almah",
           "next": "w_almah"
         }
       ]
@@ -561,26 +571,31 @@
       "choices": [
         {
           "text": "Supper with Xin Yi. They've moved it to tonight.",
+          "who": "xinyi",
           "next": "w_xinyi",
           "if": "!seen.w_xinyi"
         },
         {
           "text": "The office. Kira works Saturdays, and says she doesn't.",
+          "who": "kira",
           "next": "w_kira",
           "if": "!seen.w_kira"
         },
         {
           "text": "Tampines. Jannah's opened up the classroom to finish the cards.",
+          "who": "jannah",
           "next": "w_jannah",
           "if": "!seen.w_jannah"
         },
         {
           "text": "East Coast, and a video call to Sapa.",
+          "who": "dasha",
           "next": "w_dasha",
           "if": "!seen.w_dasha"
         },
         {
           "text": "The hospital, at nine, when Almahirah has her break.",
+          "who": "almah",
           "next": "w_almah",
           "if": "!seen.w_almah"
         }
@@ -595,26 +610,31 @@
       "choices": [
         {
           "text": "Xin Yi's birthday. Go.",
+          "who": "xinyi",
           "next": "w_xinyi",
           "if": "!seen.w_xinyi"
         },
         {
           "text": "The office. Kira will be there. She's always there.",
+          "who": "kira",
           "next": "w_kira",
           "if": "!seen.w_kira"
         },
         {
           "text": "Tampines. There are still planets to cut out.",
+          "who": "jannah",
           "next": "w_jannah",
           "if": "!seen.w_jannah"
         },
         {
           "text": "East Coast, and a video call to Sapa.",
+          "who": "dasha",
           "next": "w_dasha",
           "if": "!seen.w_dasha"
         },
         {
           "text": "The hospital, at nine.",
+          "who": "almah",
           "next": "w_almah",
           "if": "!seen.w_almah"
         }
@@ -1633,18 +1653,22 @@
       "choices": [
         {
           "text": "Kira. She left at five today, which has frightened the whole floor.",
+          "who": "kira",
           "next": "d_kira"
         },
         {
           "text": "Jannah. Nobody's asked her how she is and then waited for the answer.",
+          "who": "jannah",
           "next": "d_jannah"
         },
         {
           "text": "Dasha. She's packing up her room.",
+          "who": "dasha",
           "next": "d_dasha"
         },
         {
           "text": "Xin Yi. Her mother has cooked for you again.",
+          "who": "xinyi",
           "next": "d_xinyi"
         }
       ]
@@ -1658,6 +1682,7 @@
       "choices": [
         {
           "text": "Go to Almahirah's mother's. Be there for eight.",
+          "who": "almah",
           "next": "d_almah",
           "if": "!cancelled"
         },
@@ -1668,21 +1693,25 @@
         },
         {
           "text": "Go to Kira.",
+          "who": "kira",
           "next": "d_kira",
           "if": "!seen.d_kira"
         },
         {
           "text": "Go to Jannah.",
+          "who": "jannah",
           "next": "d_jannah",
           "if": "!seen.d_jannah"
         },
         {
           "text": "Ring Dasha, before she leaves the mountain.",
+          "who": "dasha",
           "next": "d_dasha",
           "if": "!seen.d_dasha"
         },
         {
           "text": "Go to Xin Yi's.",
+          "who": "xinyi",
           "next": "d_xinyi",
           "if": "!seen.d_xinyi"
         }
@@ -2592,28 +2621,34 @@
       "choices": [
         {
           "text": "Kira. She's out on the terrace, without a coat or a phone.",
+          "who": "kira",
           "next": "g_kira"
         },
         {
           "text": "Jannah. She's taking down the planets by herself.",
+          "who": "jannah",
           "next": "g_jannah"
         },
         {
           "text": "Dasha. She's got her rucksack on.",
+          "who": "dasha",
           "next": "g_dasha",
           "if": "dasha_here"
         },
         {
           "text": "Dasha. She's twenty kilometres away, next to a departures board.",
+          "who": "dasha",
           "next": "g_dasha",
           "if": "!dasha_here"
         },
         {
           "text": "Xin Yi. She's walked out to the bus stop with her shoes in her hand.",
+          "who": "xinyi",
           "next": "g_xinyi"
         },
         {
           "text": "Almahirah. She's back on the ward. She's been back for five minutes.",
+          "who": "almah",
           "next": "g_almah"
         },
         {
@@ -2987,6 +3022,7 @@
       "choices": [
         {
           "text": "*Kira.*",
+          "who": "kira",
           "next": "l_calls",
           "set": [
             "pick_kira"
@@ -2994,6 +3030,7 @@
         },
         {
           "text": "*Jannah.*",
+          "who": "jannah",
           "next": "l_calls",
           "set": [
             "pick_jannah"
@@ -3001,6 +3038,7 @@
         },
         {
           "text": "*Dasha.*",
+          "who": "dasha",
           "next": "l_calls",
           "set": [
             "pick_dasha"
@@ -3008,6 +3046,7 @@
         },
         {
           "text": "*Xin Yi.*",
+          "who": "xinyi",
           "next": "l_calls",
           "set": [
             "pick_xinyi"
@@ -3015,6 +3054,7 @@
         },
         {
           "text": "*Almahirah.*",
+          "who": "almah",
           "next": "l_calls",
           "set": [
             "pick_almah"
