@@ -34,7 +34,7 @@ The art is drawn in code. The owner wants painted images made with Codex CLI, wh
 
 **Steps.**
 
-1. Agree on the five faces with the owner. They turned down flat gouache faces: they want every woman beautiful, with a presence of her own, and Kira East Asian.
+1. Agree on the five faces with the owner. They turned down flat gouache faces: they want every woman beautiful, with a presence of her own, and Kira East Asian. All five are painted in two styles for them to choose from, in `tools/art/options/`: `a` is a semi-realistic painting, `b` is a webtoon look. `tools/art/people.py` writes the prompts. `tools/art/cut.py in.png out.webp g` (`m` for a magenta background) cuts one out, and needs numpy, scipy and Pillow. Once they choose, delete the other style and the losing prompts. The game doesn't use any of them yet.
 2. Paint the 26 places listed by `SCENERY` in `scenery.js`. Keep each one's colours close to its inks. Pictures come out at 1536 × 1024. Save as WebP at quality 0.82, about 200 KB, in `assets/art/places/<id>.webp`.
 3. Let a place have a painting: a set of ids in `scenery.js`, used by `Stage.#setBackground`, `sceneryThumb` and the postcards. A scene's `image` field covers the whole scene, so it can't follow `@bg` changes. Keep the drawn version as the fallback, and preload the next place.
 4. Paint the five women only as a full set, so that the styles match: every expression in `EXPRESSION_NAMES` and every outfit. Make one approved sheet per person first, then edit from it so that the face stays the same. Ask for a flat, solid background and cut it out.
