@@ -19,7 +19,8 @@ const blank = () => ({ settings: { ...DEFAULTS }, auto: null, slots: Array(SLOTS
 function open() {
   const empty = blank();
   try {
-    const saved = JSON.parse(localStorage.getItem(KEY));
+    // Suhaila had another name for a day. Her scenes in older saves still do.
+    const saved = JSON.parse((localStorage.getItem(KEY) || "null").replaceAll("Almahirah", "Suhaila").replaceAll("almah", "suhaila"));
     if (!saved) return empty;
     return {
       ...empty,

@@ -147,7 +147,7 @@ option { background: var(--deep); color: var(--ink); font-family: var(--body); }
 .part h2 { font: 600 1.1875rem/1.2 var(--display); }
 .place { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1rem; }
 .place__art { aspect-ratio: 3 / 2; background: var(--deep); overflow: hidden; align-self: start; }
-.place__art span, .place__art svg, .place__art img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.place__art span, .place__art img { width: 100%; height: 100%; display: block; object-fit: cover; }
 .place > div { display: grid; gap: .625rem; }
 .script { min-height: 15rem; max-height: 60dvh; font-size: 1rem; line-height: 1.6; padding: .75rem .875rem; }
 .cards { display: grid; gap: .75rem; }
@@ -184,7 +184,7 @@ option { background: var(--deep); color: var(--ink); font-family: var(--body); }
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 1rem; }
 .gallery button { display: grid; gap: .5rem; text-align: left; line-height: 1.3; }
 .gallery__art { display: block; aspect-ratio: 3 / 2; overflow: hidden; }
-.gallery__art svg { width: 100%; height: 100%; }
+.gallery__art img { width: 100%; height: 100%; object-fit: cover; }
 .gallery button:hover .gallery__art { outline: 3px solid var(--ink); }
 .gallery [aria-pressed="true"] .gallery__art { outline: 4px solid var(--accent); }
 .settings { display: grid; gap: 1.75rem; }
@@ -192,7 +192,7 @@ option { background: var(--deep); color: var(--ink); font-family: var(--body); }
 .person-card { grid-template-columns: 5rem minmax(0, 1fr); gap: 1rem; }
 .person-card > :last-child { display: grid; gap: .75rem; }
 .person-card__face { align-self: start; overflow: hidden; }
-.person-card__face svg { width: 100%; height: auto; }
+.person-card__face .bust { height: auto; aspect-ratio: 1; }
 
 .menu { position: relative; }
 .menu summary { list-style: none; cursor: pointer; }

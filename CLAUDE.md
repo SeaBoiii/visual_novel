@@ -18,21 +18,32 @@ A visual novel: static site, vanilla ES modules, no build step, no dependencies.
 - The reader can go back past any choice, and return to any chapter from an ending.
 - The story before the rewrite is in git at `c150995`.
 - "Dasha" has no surname: the old one belonged to a real public figure. Keep every character fictional, and never ask an image model for a real person's likeness.
-- Almahirah and Jannah both wear the hijab, in every picture.
+- Suhaila and Jannah both wear the hijab, in every picture.
+- Suhaila was called Almahirah until the art was painted. `store.js` renames her in older saves.
+- The owner sent photos of women as references. At least one is a real person, so only hair, fringe, collar and jewellery were borrowed. Never upload the photos or match their faces.
 
-## Next: painted art
+## The painted art
 
-The art is drawn in code. The owner wants painted images made with Codex CLI, which uses their ChatGPT plan. One place is painted as a test, `assets/art/places/pass.webp`, and the game doesn't use it yet. It took 45 seconds and looks right. The drawn characters look flat in front of it, so the places and the people should go live together.
+Every place, person, outfit and expression is painted. The drawings in code that came before are in git at `f62a731^`.
+
+- `assets/art/places/<id>.webp` is 1536 × 1024, with a small copy in `small/`. `scenery.js` lists the places and their inks.
+- `assets/art/people/<id>.webp` and `<id>-<outfit>.webp` are cut out, 1024 × 1280. `<id>-faces.webp` holds her twelve faces, and one is laid over the body, so only the face changes. `portraits.js` lists the outfits and where the face goes.
+- `node tools/check.mjs` fails if a painting is missing, or isn't in `sw.js`. Bump `CACHE` in `sw.js` when a painting changes.
+- Keep the words true to the pictures: nobody is described in clothes that she isn't painted in.
+- `assets/icons/share.jpg` is a screenshot of the title screen, at 1200 × 630.
+
+### Making more
+
+The owner has it done with Codex CLI, which uses their ChatGPT plan. Ask before starting.
 
 **Sign in.** `npm i @openai/codex` in a temporary folder, then `codex login --device-auth`. The owner enters the code at https://auth.openai.com/codex/device. It lasts 15 minutes, and the sign-in is lost when the container is. "Enable device code sign-in" must be on in their ChatGPT security settings. Never commit `~/.codex/auth.json`. Run `codex logout` when the pictures are done.
 
-**Make one picture.** `codex exec --skip-git-repo-check --sandbox read-only -C <empty folder> - < prompt.txt`. Start the prompt with `$imagegen Make exactly one image with the built-in image generation tool, then stop.` Files land in `~/.codex/generated_images/`. Pictures use up the plan's limits several times faster than text, so do a few at a time and commit as you go.
+**Make one picture.** `codex exec --skip-git-repo-check --sandbox read-only -C <empty folder> -i <picture> - < prompt.txt`. It takes a minute or two, and four can run at once. Files land in `~/.codex/generated_images/`. Pictures use up the plan's limits several times faster than text, so commit as you go.
 
-**Style, the same words every time.** "Modern hand-painted gouache illustration, like a mid-century travel poster crossed with a contemporary animated film background. Confident flat shapes with visible dry-brush texture at the edges, strong silhouettes, atmospheric depth, soft directional light. Not photorealistic, not 3D, not anime." Then the place's palette, "no people, no text, no watermark, no border", and "calm and uncluttered in the middle and lower-middle, where characters will stand". Landscape 3:2.
+**Style.** The owner chose a painted webtoon look, and wants everyone to look drawn by one artist. Flat gouache faces and semi-realistic ones were turned down. So nothing is painted from words alone: always attach a finished picture. `tools/art/prompts.md` has every prompt.
 
-**Steps.**
-
-1. Agree on the style with the owner, from `pass.webp`. Then paint one woman in front of it and agree on that too.
-2. Paint the 26 places listed by `SCENERY` in `scenery.js`. Keep each one's colours close to its inks. Pictures come out at 1536 × 1024. Save as WebP at quality 0.82, about 200 KB, in `assets/art/places/<id>.webp`.
-3. Let a place have a painting: a set of ids in `scenery.js`, used by `Stage.#setBackground`, `sceneryThumb` and the postcards. A scene's `image` field covers the whole scene, so it can't follow `@bg` changes. Keep the drawn version as the fallback, and preload the next place.
-4. Paint the five women only as a full set, so that the styles match: every expression in `EXPRESSION_NAMES` and every outfit. Make one approved sheet per person first, then edit from it so that the face stays the same. Ask for a flat, solid background and cut it out.
+- One light for everyone and everywhere: soft and warm from the upper left, muted plum shadows, a thin pale rim on the right. No coloured rim lights.
+- Each woman's sheet, `tools/art/sheets/<id>.webp`, has the same framing, so the heads match. Edit from it and keep that framing. Never scale one woman on her own.
+- `tools/art/faces.py` makes the game's files from her sheet, her expressions and her outfits. It uses `cut.py` to cut her out. They need numpy, scipy, Pillow and opencv-python-headless.
+- Dasha and Suhaila have a magenta background (`m`), the others green (`g`).
+- Every woman is beautiful, with a presence of her own that comes from her pose, look and clothes. Kira is East Asian.

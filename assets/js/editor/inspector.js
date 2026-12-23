@@ -2,13 +2,12 @@
 // where it goes next.
 
 import { METERS } from "../engine.js";
-import { EXPRESSION_NAMES } from "../art/portraits.js";
+import { EXPRESSION_NAMES, outfitsOf } from "../art/portraits.js";
 import { SCENERY, sceneryThumb, hasScenery, scenery } from "../art/scenery.js";
 import { h } from "../dom.js";
 import { field, text, area, button, condition, sceneInput, flags, effects } from "./fields.js";
 
 export const METER_NAMES = { affection: "Closeness", trust: "Trust", tension: "Strain" };
-const OUTFITS = { kira: ["formal"], xinyi: ["formal"], dasha: ["formal"], jannah: ["formal"], almah: ["white", "home"] };
 
 /** Set or clear a property, so that empty ones don't pile up in the file. */
 export function put(target, key, value) {
@@ -150,7 +149,7 @@ export class Inspector {
         picker("Someone speaks", [...story.characters.map(({ name }) => [`${name} (neutral): “”`, name]), ["You: “”", "You"], ...(story.extras || []).map((name) => [`${name}: “”`, name])], insert),
         picker("Expression", EXPRESSION_NAMES.map((name) => [name, name]), (name) => this.#express(box, name)),
         picker("Who's there", [
-          ...story.characters.flatMap(({ id, name }) => [[id, name], ...(OUTFITS[id] || []).map((outfit) => [`${id}.${outfit}`, `${name}, ${outfit === "home" ? "at home" : outfit === "white" ? "in white" : "dressed up"}`])]).map(([value, name]) => [`@stage ${value}:neutral\n`, name]),
+          ...story.characters.flatMap(({ id, name }) => [[id, name], ...outfitsOf(id).map((outfit) => [`${id}.${outfit}`, `${name}, ${outfit === "home" ? "at home" : outfit === "white" ? "in white" : "dressed up"}`])]).map(([value, name]) => [`@stage ${value}:neutral\n`, name]),
           ["@stage\n", "Nobody"],
         ], insert),
         button("Move to…", async () => {
@@ -291,7 +290,7 @@ const HELP = () => h("dl.help",
     ["You: “All right.”", "The reader speaks."],
     ["Dasha [text]: Fog again", "A message on the phone. [voice] is a voice note."],
     ["*or*", "Italics."],
-    ["@stage kira:amused almah.home:soft", "Who's there, and in what. @stage on its own clears it."],
+    ["@stage kira:amused suhaila.home:soft", "Who's there, and in what. @stage on its own clears it."],
     ["@bg kopitiam", "Move somewhere else, mid-scene."],
     ["[if told_kira] …", "Shown only if that was remembered."],
     ["!told_kira   a & b   (a | b) & c", "Not, and, or."],

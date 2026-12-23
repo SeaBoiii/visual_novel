@@ -1,8 +1,9 @@
 // The player: puts the engine, the stage and the panels on one page, and
 // listens for keys, taps and swipes.
 
-import { Game } from "./engine.js";
-import { avatar } from "./art/portraits.js";
+import { Game, exits, parseStage } from "./engine.js";
+import { avatar, portraitFiles } from "./art/portraits.js";
+import { hasScenery, painting } from "./art/scenery.js";
 import { Stage, inksFor } from "./stage.js";
 import { h, $, prose, rich, plain } from "./dom.js";
 import { store } from "./store.js";
@@ -79,6 +80,7 @@ class Player {
     $("#band").hidden = name !== "story";
     $("#finale").hidden = name !== "finale";
     app.classList.remove("is-bare");
+    this.stage.keepClear(name === "title" ? $("#title-name") : null);
   }
 
   #inks(bg) {
@@ -95,8 +97,8 @@ class Player {
     this.#screen("title");
     this.#inks("terraces");
     const names = this.story.characters.map((c) => c.id);
-    const line = ["dasha", "kira", "xinyi", "almah", "jannah"].filter((id) => names.includes(id));
-    const looks = { dasha: "amused", kira: "neutral", xinyi: "warm", almah: "soft", jannah: "laugh" };
+    const line = ["dasha", "kira", "xinyi", "suhaila", "jannah"].filter((id) => names.includes(id));
+    const looks = { dasha: "amused", kira: "neutral", xinyi: "warm", suhaila: "soft", jannah: "laugh" };
     this.stage.show({ bg: "terraces", stage: line.map((id) => ({ id, expression: looks[id], outfit: "" })) });
     $("#title-tag").textContent = this.story.tagline || "";
 
@@ -213,6 +215,7 @@ class Player {
     this.stage.show({ bg: view.bg, image: scene.image, stage: view.stage, speaker: speaks ? beat.who : null, instant: this.skipping });
     this.#meta(scene);
     this.#progress();
+    this.#lookAhead();
 
     const before = $("#band").offsetHeight;
     this.#choices({ choices: null });
@@ -225,6 +228,24 @@ class Player {
     this.#grow(before);
     $("#page").scrollTop = 0;
     if (!scene.ending || !view.end) store.setAutosave(this.snapshot());
+  }
+
+  /** Fetch the pictures for wherever the reader could go from here. */
+  #lookAhead() {
+    const { scene, state } = this.game;
+    if (this.ahead === state.scene) return;
+    this.ahead = state.scene;
+    const files = new Set();
+    for (const id of [state.scene, ...exits(scene).map(({ to }) => to)]) {
+      const next = this.story.scenes[id];
+      if (!next) continue;
+      const lines = [next.text, ...(next.choices || []).map(({ reply }) => reply)].join("\n");
+      for (const bg of [next.bg, ...[...lines.matchAll(/^.*?@bg\s+(\w+)/gm)].map((match) => match[1])]) if (hasScenery(bg)) files.add(painting(bg));
+      for (const [, cast] of lines.matchAll(/^.*?@stage\s+(.+)$/gm)) {
+        for (const { id: who, outfit } of parseStage(cast)) portraitFiles(who, outfit).forEach((file) => files.add(file));
+      }
+    }
+    files.forEach((src) => { new Image().src = src; });
   }
 
   #meta(scene) {
@@ -717,4 +738,8 @@ async function boot() {
 
 boot();
 
-if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js");
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  navigator.serviceWorker.register("sw.js");
+  // Keep all the pictures for reading offline, unless the reader is saving data.
+  if (!navigator.connection?.saveData) navigator.serviceWorker.ready.then(({ active }) => setTimeout(() => active.postMessage("art"), 6000));
+}

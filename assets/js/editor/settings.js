@@ -29,7 +29,7 @@ export function storySettings(editor) {
         field("First scene", sceneInput(story, story.start, (id) => reshape(() => { story.start = id; })))),
 
       h("section.part", h("h2", "People"),
-        h("p.part__note", "Someone has a portrait if they've been drawn in assets/js/art/portraits.js. Others can speak, but can't be seen."),
+        h("p.part__note", "Someone has a portrait if they're listed in assets/js/art/portraits.js. Others can speak, but can't be seen."),
         h("div.cards", story.characters.map((person) => h("div.card.person-card",
           h("div.person-card__face", hasPortrait(person.id) ? { svg: avatar(person.id) } : {}),
           h("div",
