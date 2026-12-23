@@ -24,7 +24,7 @@ A visual novel: static site, vanilla ES modules, no build step, no dependencies.
 
 ## Next: painted art
 
-The art is drawn in code. The owner wants painted images made with Codex CLI, which uses their ChatGPT plan. One place is painted as a test, `assets/art/places/pass.webp`, and the game doesn't use it yet. It took 45 seconds and looks right. The drawn characters look flat in front of it, so the places and the people should go live together.
+The art is drawn in code. The owner wants painted images made with Codex CLI, which uses their ChatGPT plan. One place is painted as a test, `assets/art/places/pass.webp`, and the game doesn't use it yet. It's in the same style as the cast. The drawn characters look flat in front of it, so the places and the people should go live together.
 
 **Sign in.** `npm i @openai/codex` in a temporary folder, then `codex login --device-auth`. The owner enters the code at https://auth.openai.com/codex/device. It lasts 15 minutes, and the sign-in is lost when the container is. "Enable device code sign-in" must be on in their ChatGPT security settings. Never commit `~/.codex/auth.json`. Run `codex logout` when the pictures are done.
 
